@@ -50,7 +50,7 @@ function LinkCard({ name, description, icon: Icon, href }: Section & { descripti
       padding="md"
       radius="lg"
     >
-      <Group gap="md" wrap="nowrap" align={description ? 'flex-start' : 'center'}>
+      <Group gap="sm" wrap="nowrap" align={description ? 'flex-start' : 'center'}>
         <ThemeIcon size={40} radius="md" className={classes.icon}>
           <Icon size={22} stroke={1.6} />
         </ThemeIcon>
@@ -207,12 +207,12 @@ export default function App({
       <Text component="h2" className={labelClass} c="dark.3" size="xs" mb="sm">
         things i've made
       </Text>
-      <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="lg">
+      <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="lg" className={`${classes.projectGrid} ${classes.threeWide}`}>
         {featured.map((project) => (
           <ProjectCard key={project.name} project={project} />
         ))}
       </SimpleGrid>
-      <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md" mt="lg">
+      <SimpleGrid cols={{ base: 1, md: 3 }} spacing="lg" mt="lg">
         {elsewhere.map((link) => (
           <LinkCard key={link.href} {...link} />
         ))}

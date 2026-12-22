@@ -77,6 +77,27 @@
   border-color: var(--mantine-color-accent-5);
 }
 
+/* The last project fills its row instead of leaving a gap beside it: two columns, then three. */
+@media (min-width: $mantine-breakpoint-sm) {
+  .projectGrid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: $mantine-breakpoint-md) {
+  .threeWide > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .threeWide > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  .threeWide > :last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+}
+
 .card:focus-visible {
   outline: 2px solid var(--mantine-color-secondary-2);
   outline-offset: 3px;
