@@ -19,6 +19,10 @@ Ids don't change once they're added, so old test reports still line up.
 | | [zoom-200](#zoom-200) | Still usable zoomed in to 200% | | ✓ |
 | | [light-mode-visitor](#light-mode-visitor) | Same dark site for someone who's in light mode | ✓ | ✓ |
 | | [fonts-blocked](#fonts-blocked) | Readable with Google Fonts blocked | ✓ | ✓ |
+| | [steady-loading](#steady-loading) | Pages don't jump around while they load | ✓ | ✓ |
+| | [links-in-text](#links-in-text) | Links in the middle of text look like links | ✓ | ✓ |
+| | [accessibility-scan](#accessibility-scan) | An automated accessibility check finds nothing | ✓ | ✓ |
+| | [discord-file](#discord-file) | Discord can still check the site is mine | | ✓ |
 | Getting around | [home-redirect](#home-redirect) | matthewhearst.com goes to the portfolio | ✓ | ✓ |
 | | [cards-open](#cards-open) | Every card on both main pages goes to the right place | ✓ | ✓ |
 | | [back-link-direct](#back-link-direct) | The back link works on a page opened directly | ✓ | ✓ |
@@ -45,6 +49,7 @@ Ids don't change once they're added, so old test reports still line up.
 | | [repos-list](#repos-list) | Repos shows my public repos | ✓ | ✓ |
 | | [legal-pages](#legal-pages) | Policies and terms open | ✓ | ✓ |
 | | [autoyoutube-pages](#autoyoutube-pages) | The two autoyoutube pages open | ✓ | ✓ |
+| | [commands-copy](#commands-copy) | Install commands can be read and copied | ✓ | ✓ |
 | Keyboard | [keyboard-tab](#keyboard-tab) | Everything can be reached with Tab | | ✓ |
 | | [theme-menu-keyboard](#theme-menu-keyboard) | The theme menu works without a mouse | | ✓ |
 | Connection | [slow-internet](#slow-internet) | Usable on slow 3G | ✓ | ✓ |
@@ -65,6 +70,8 @@ Ids don't change once they're added, so old test reports still line up.
 | | [wishlist-owner-add](#wishlist-owner-add) | Adding things | ✓ | ✓ |
 | | [wishlist-owner-edit](#wishlist-owner-edit) | Editing, moving and deleting | ✓ | ✓ |
 | | [wishlist-keyboard](#wishlist-keyboard) | The bought box works without a mouse | | ✓ |
+| | [wishlist-focus](#wishlist-focus) | You can see what you've tabbed to | | ✓ |
+| | [wishlist-localapi](#wishlist-localapi) | The switch for a local server only works in dev | | ✓ |
 | | [wishlist-christmas](#wishlist-christmas) | The Christmas version | ✓ | ✓ |
 
 ## Test data
@@ -128,6 +135,26 @@ Nothing here touches anything real.
 **Steps:** block Google Fonts and open a few pages.
 
 **Expected:** the text shows straight away in a normal font, and the layout holds together.
+
+### steady-loading
+**Steps:** open the pages with big screenshots (Ranked Stats, Drag Trainer, hand tracking and Calorie Tracker v2) on slow internet and scroll down them.
+
+**Expected:** the text doesn't move when a picture turns up, so Chrome's layout shift score stays under 0.05. It can move a little when the font arrives.
+
+### links-in-text
+**Steps:** find the links in the middle of text on the Chat+ page and in its privacy policy, in every theme.
+
+**Expected:** they're underlined, since the colour alone is easy to miss.
+
+### accessibility-scan
+**Steps:** run axe on every page in the normal and Christmas themes, and on the wishlist.
+
+**Expected:** nothing, apart from the MOD badge and Super Chat amount in the drawing of the Chat+ window. Those are Twitch's and YouTube's own colours.
+
+### discord-file
+**Steps:** open /.well-known/discord on the live site after a deploy.
+
+**Expected:** one line starting with `dh=`. Hidden folders get left out of the deploy unless `include-hidden-files` is on, and nothing else would show that it's gone.
 
 ## Getting around
 
@@ -267,6 +294,11 @@ Nothing here touches anything real.
 
 **Expected:** both open. Google has these addresses on file too.
 
+### commands-copy
+**Steps:** copy each command on the Doc to Audio, Beat Marker and Click Speed Test pages.
+
+**Expected:** you can see all of it without scrolling, it doesn't split after a dash, and it pastes exactly right.
+
 ## Keyboard
 
 ### keyboard-tab
@@ -372,6 +404,16 @@ Nothing here touches anything real.
 **Steps:** open it with Enter, Tab around, then press Esc.
 
 **Expected:** Tab stays inside the box, and Esc closes it and puts you back on the same button.
+
+### wishlist-focus
+**Steps:** press Tab all the way through the normal and Christmas versions.
+
+**Expected:** there's always a clear outline, and tabbing to a picture puts it round the whole card.
+
+### wishlist-localapi
+**Steps:** open a production build with `?localapi` on the end.
+
+**Expected:** it still asks the real server, not the visitor's own computer.
 
 ### wishlist-christmas
 **Steps:** open the Christmas version.
