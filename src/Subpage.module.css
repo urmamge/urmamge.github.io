@@ -9,12 +9,12 @@
   color: var(--mantine-color-dark-0);
 }
 
-/* Matches the warm "about me" box on the main pages. */
+/* Matches the warm "about me" box on the main pages, solid for the same reason. */
 .panel {
   min-width: 0;
   padding: var(--mantine-spacing-xl);
   border-radius: var(--mantine-radius-lg);
-  background: alpha(var(--mantine-color-accent-1), 0.05);
+  background: color-mix(in srgb, var(--mantine-color-accent-1) 5%, var(--mantine-color-dark-8));
   border: 1px solid alpha(var(--mantine-color-accent-1), 0.16);
 }
 

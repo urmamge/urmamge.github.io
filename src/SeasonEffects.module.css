@@ -13,6 +13,13 @@
   will-change: transform;
 }
 
+/* A phone is a third of the width, so all of the snow at once is a lot. */
+@media (max-width: $mantine-breakpoint-xs) {
+  .sprite:nth-child(n + 17) {
+    display: none;
+  }
+}
+
 .sprite svg {
   display: block;
   width: 100%;

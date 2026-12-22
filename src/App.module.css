@@ -117,7 +117,7 @@
 .socials {
   padding: var(--mantine-spacing-lg);
   border-radius: var(--mantine-radius-lg);
-  background: alpha(var(--mantine-color-secondary-5), 0.08);
+  background: color-mix(in srgb, var(--mantine-color-secondary-5) 8%, var(--mantine-color-dark-8));
   border: 1px solid alpha(var(--mantine-color-secondary-5), 0.25);
 }
 
@@ -151,11 +151,11 @@
   color: var(--mantine-color-secondary-2);
 }
 
-/* About uses the warm skin tone so it reads as its own section. */
+/* About uses the warm skin tone so it reads as its own section. Solid, so the snow and petals behind it don't show between the words. */
 .about {
   padding: var(--mantine-spacing-xl);
   border-radius: var(--mantine-radius-lg);
-  background: alpha(var(--mantine-color-accent-1), 0.05);
+  background: color-mix(in srgb, var(--mantine-color-accent-1) 5%, var(--mantine-color-dark-8));
   border: 1px solid alpha(var(--mantine-color-accent-1), 0.16);
 }
 
