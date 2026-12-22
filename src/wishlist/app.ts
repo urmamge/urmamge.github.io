@@ -280,7 +280,7 @@ async function unbuy(item: Item) {
     setClaim(item.id, null)
     item.bought = false
     render()
-    toast('Undone. It’s back on the list.')
+    toast("Undone. It's back on the list.")
   } catch (err) {
     toast((err as Error).message)
   }
@@ -318,7 +318,7 @@ $('logout').addEventListener('click', () => {
   void load()
 })
 
-// The normal page is /wishlist/<number>/; the Christmas one is the same path + christmastheme/.
+// The normal page is /wishlist/<number>/ and the Christmas one is the same path + christmastheme/.
 const basePath = location.pathname.replace(/christmastheme\/?$/, '').replace(/\/?$/, '/')
 async function copyLink(link: string, what: string) {
   try {

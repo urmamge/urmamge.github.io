@@ -1,5 +1,5 @@
 /* Wishlist page (wishlist/<number>/). Two colour sets on the same layout: data-theme on <html>. */
-/* Haimiya: matthewhearst.com's normal theme (src/themes.ts in the website repo), flat background. */
+/* Haimiya: matthewhearst.com's normal theme (src/themes.ts), flat background. */
 :root {
   color-scheme: dark;
   --bg: #1c1b2b;          /* dark 8 */
@@ -187,7 +187,7 @@ dialog .err { color: var(--danger); font-size: .88rem; min-height: 1.2em; margin
 
 .toast {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px);
-  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: .9rem;
+  background: var(--ink); color: var(--card); padding: 10px 16px; border-radius: 999px; font-size: .9rem;
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; width: max-content; max-width: calc(100vw - 32px);
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
