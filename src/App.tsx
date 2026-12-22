@@ -234,7 +234,7 @@ export default function App({
   );
 
   return (
-    <Box id="top" className={classes.page}>
+    <Box component="main" id="top" className={classes.page}>
       <Container size="md" py={{ base: 48, sm: 96 }}>
         <Stack align="center" gap="lg" mb={64} ta="center">
           <SkinFace />

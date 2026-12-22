@@ -7,7 +7,7 @@ import classes from './YouDied.module.css';
 
 /** matthewhearst.com/youdiedmc: the Minecraft death screen, with the pages as respawn buttons. */
 mount(
-  <Box className={classes.page}>
+  <Box component="main" className={classes.page}>
     <Container size="sm" py={{ base: 48, sm: 96 }}>
       <Stack align="center" gap="lg" ta="center" className={classes.died}>
         <Text component="h1" className={classes.title}>

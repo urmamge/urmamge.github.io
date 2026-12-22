@@ -9,7 +9,7 @@ import classes from './NotFound.module.css';
 
 /** matthewhearst.com/404.html, served by GitHub Pages for any page that doesn't exist. */
 mount(
-  <Box className={appClasses.page}>
+  <Box component="main" className={appClasses.page}>
     <Container size="sm" py={{ base: 48, sm: 96 }}>
       <Stack align="center" gap="lg" ta="center">
         <SkinFace className={classes.lostFace} />

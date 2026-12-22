@@ -47,7 +47,7 @@ export default function Subpage({ back: fallback, eyebrow, title, intro, action,
   const back = backLink(fallback);
 
   return (
-    <Box className={appClasses.page}>
+    <Box component="main" className={appClasses.page}>
       <Container size="md" py={{ base: 32, sm: 64 }}>
         <Anchor
           href={back.href}

@@ -185,7 +185,7 @@ function card(item: Item): HTMLElement {
     item.url ? { ...extra, href: item.url, target: '_blank', rel: 'noopener noreferrer' } : extra
   const img = h(
     item.url ? 'a' : 'div',
-    linkProps({ class: 'img', 'data-title': item.title, 'aria-label': item.url ? `Open ${item.title}` : undefined }),
+    linkProps({ class: 'img', 'data-title': item.title, 'aria-label': item.url ? `Open ${item.title}${bought ? ', bought' : ''}` : undefined }),
     src
       ? h('img', { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', onerror: imageFailed })
       : noImage(),
