@@ -1,4 +1,5 @@
 // Wishlist page (wishlist/<number>/). Talks to the wishlist API Worker (repo urmamge/wishlist, src/worker.ts).
+import { keepPlace } from '../place'
 import './wishlist.css'
 
 // The real list everywhere, including `npm run dev`. There you can add ?localapi to the address to use
@@ -327,7 +328,7 @@ $('loginForm').addEventListener('submit', async (e) => {
   try {
     await api('/api/login', { method: 'POST' })
     $<HTMLDialogElement>('loginDialog').close()
-    history.replaceState(null, '', location.pathname + location.search)
+    history.replaceState(history.state, '', location.pathname + location.search)
     await load()
     toast('Logged in. Bought marks are now hidden on this device.')
   } catch (err) {
@@ -547,4 +548,7 @@ function checkHash() {
   if (location.hash === '#owner' && !owner) openLogin()
 }
 window.addEventListener('hashchange', checkHash)
-void load().then(checkHash)
+void load().then(() => {
+  keepPlace()
+  checkHash()
+})

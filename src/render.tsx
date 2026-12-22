@@ -4,6 +4,7 @@ import { StrictMode, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { keepPlace } from './place';
 import { SiteThemeProvider } from './siteTheme';
 
 const font = '1em Outfit';
@@ -14,8 +15,7 @@ const fontOrTimeout = () =>
 
 /**
  * Mounts any page inside the site's theme. The font is nearly always in by now (vite.config.ts gets it ready), so
- * it's drawn straight away. After a refresh Chrome scrolls back to where you were as soon as the page has loaded,
- * and that only works if there's something to scroll.
+ * it's drawn straight away, and all in one go so there's a whole page to scroll for keepPlace.
  */
 export async function mount(page: ReactNode) {
   if (!document.fonts.check(font)) await fontOrTimeout();
@@ -27,6 +27,7 @@ export async function mount(page: ReactNode) {
       </StrictMode>,
     ),
   );
+  keepPlace();
 }
 
 export function render(props: Parameters<typeof App>[0]) {
