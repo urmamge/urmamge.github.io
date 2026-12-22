@@ -141,9 +141,25 @@ function toast(message: string) {
 let owner = false
 let items: Item[] = []
 
+/** Says what went wrong where the list would be, with a button to have another go. */
+function showProblem(message: string) {
+  const again = () => {
+    $('status').textContent = 'Loading…'
+    void load()
+  }
+  $('status').hidden = false
+  $('status').replaceChildren(message, h('button', { class: 'btn', type: 'button', onclick: again }, 'Try again'))
+}
+
+let latestLoad = 0
+
 async function load() {
+  const thisLoad = ++latestLoad
+  const failed = (message: string) => {
+    if (thisLoad === latestLoad) showProblem(message)
+  }
   // Without this it says "Loading…" for as long as the server doesn't answer. A late answer still gets shown.
-  const tooLong = setTimeout(() => ($('status').textContent = unreachable), 15_000)
+  const tooLong = setTimeout(() => failed(unreachable), 15_000)
   try {
     const sentKey = getOwnerKey()
     const data = await api<{ owner: boolean; items: Item[] }>('/api/items')
@@ -153,11 +169,11 @@ async function load() {
     }
     owner = data.owner
     items = data.items
+    latestLoad++ // the list is here, so it doesn't matter if another go at it fails later
     $('status').hidden = true
     render()
   } catch (err) {
-    $('status').hidden = false
-    $('status').textContent = (err as Error).message
+    failed((err as Error).message)
   } finally {
     clearTimeout(tooLong)
   }
