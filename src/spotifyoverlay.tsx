@@ -1,4 +1,4 @@
-import { Badge, Button, Group, SimpleGrid, Stack, Table, Text, Title } from '@mantine/core';
+import { Anchor, Badge, Button, Group, SimpleGrid, Stack, Table, Text, Title } from '@mantine/core';
 import { IconBrandGithub, IconDownload } from '@tabler/icons-react';
 import { mount } from './render';
 import KofiButton from './KofiButton';
@@ -12,7 +12,7 @@ const download = `${repo}/releases/latest`;
 
 const features = [
   'Shows the album art, song title and artist, styled like the now-playing corner of the Spotify desktop app',
-  'No Spotify login or API key: song info comes from Windows media controls, the same data as the volume flyout',
+  'No Spotify login or API key: song info comes from Windows media controls (the same data as the volume flyout), or straight from the Spotify app on Linux',
   'Scales up without blurry text, so it stays sharp on a 1440p or 4K canvas',
   'Can hide itself when the song is paused or Spotify is closed',
 ];
@@ -20,8 +20,8 @@ const features = [
 const settings = [
   ['Width', '384', 'Long titles are cut off with an ellipsis'],
   ['Scale', '1.0', 'Renders at this multiple so text stays sharp'],
-  ['Title font', 'Segoe UI Semibold, 15 px, white', ''],
-  ['Artist font', 'Segoe UI Semibold, 13 px, #B3B3B3', ''],
+  ['Title font', 'Segoe UI Semibold, 15 px, white', 'Noto Sans SemiBold on Linux'],
+  ['Artist font', 'Segoe UI Semibold, 13 px, #B3B3B3', 'Noto Sans SemiBold on Linux'],
   ['Background', 'Black, opaque', 'Supports transparency and rounded corners'],
   ['Album art corner radius', '4', ''],
   ['Hide when paused', 'Off', ''],
@@ -65,7 +65,7 @@ mount(
           View on GitHub
         </Button>
         <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
-          Windows only
+          Windows & Linux
         </Badge>
       </Group>
 
@@ -96,6 +96,13 @@ mount(
                 </Text>
               </div>
             ))}
+            <Text c="dark.1" size="sm">
+              On Linux there’s no download, you build it with a script. The{' '}
+              <Anchor href={`${repo}#linux`} target="_blank" rel="noopener noreferrer" c="accent.4" inherit>
+                readme
+              </Anchor>{' '}
+              says how.
+            </Text>
           </Stack>
         </div>
       </SimpleGrid>

@@ -105,7 +105,7 @@ export const projects: Project[] = [
     kind: 'plugin',
     page: '/plugins/spotifyoverlay/',
     repo: 'obs-spotify-now-playing',
-    platforms: ['Windows'],
+    platforms: ['Windows', 'Linux'],
     tech: 'C++',
   },
   {
