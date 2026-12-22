@@ -1,6 +1,7 @@
 import { Badge, Button, Group, SimpleGrid, Stack, Table, Text, Title } from '@mantine/core';
 import { IconBrandGithub, IconDownload } from '@tabler/icons-react';
 import { mount } from './render';
+import Command from './Command';
 import KofiButton from './KofiButton';
 import Steps from './Steps';
 import Subpage from './Subpage';
@@ -26,12 +27,12 @@ const features = [
 const install = [
   <>
     Install <b>64-bit Python 3.13</b> for all users. In PowerShell:
-    <code className={classes.command}>winget install --id Python.Python.3.13 --scope machine --architecture x64</code>
+    <Command>winget install --id Python.Python.3.13 --scope machine --architecture x64</Command>
   </>,
   <>Download the zip from the button above and extract it anywhere.</>,
   <>
     Right-click inside the extracted folder, choose <b>Open in Terminal</b> and run:
-    <code className={classes.command}>powershell -ExecutionPolicy Bypass -File install.ps1</code>
+    <Command>powershell -ExecutionPolicy Bypass -File install.ps1</Command>
     It sets up a private Python environment with the audio analysis library (about 150 MB) and adds the scripts to
     Resolve’s menu.
   </>,

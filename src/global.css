@@ -2,3 +2,9 @@
 body {
   background: none;
 }
+
+/* Links in the middle of text. In some themes they're nearly the same colour as the text, so they're underlined too. */
+a[data-inherit] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

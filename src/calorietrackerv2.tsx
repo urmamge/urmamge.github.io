@@ -22,7 +22,7 @@ const howItWorks = [
   'Double-clicking the launcher starts the server and opens the app in its own window. Closing the window shuts the server down',
   <>
     It can sync with the web version at{' '}
-    <Anchor href="/calorietracker/" c="secondary.2">
+    <Anchor href="/calorietracker/" c="secondary.2" inherit>
       matthewhearst.com/calorietracker
     </Anchor>{' '}
     through Supabase. It goes both ways, so logging or deleting food on one does the same on the other

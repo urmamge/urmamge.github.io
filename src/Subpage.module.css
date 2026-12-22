@@ -128,15 +128,19 @@
 
 .command {
   display: block;
-  margin-top: 6px;
+  margin-block: 6px;
   padding: 8px 10px;
   border-radius: var(--mantine-radius-sm);
   background: var(--mantine-color-dark-9);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.85em;
   color: var(--mantine-color-secondary-2);
-  overflow-x: auto;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.command span {
+  display: inline-block;
 }
 
 /* A mock of the Windows 11 right-click menu with the speed submenu open. */
@@ -340,11 +344,6 @@
   border-radius: var(--mantine-radius-lg);
   border: 1px solid alpha(var(--mantine-color-accent-1), 0.16);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-}
-
-/* A file to copy, several lines long. */
-.fileBlock {
-  white-space: pre;
 }
 
 /* Small app screenshots, shown at their real size so the text stays sharp. */

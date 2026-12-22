@@ -1,6 +1,7 @@
 import { Badge, Button, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { IconBrandGithub, IconChevronRight, IconDownload } from '@tabler/icons-react';
 import { mount } from './render';
+import Command from './Command';
 import KofiButton from './KofiButton';
 import Steps from './Steps';
 import Subpage from './Subpage';
@@ -31,7 +32,7 @@ const install = [
   </>,
   <>
     Right-click inside the extracted folder, choose <b>Open in Terminal</b> and run:
-    <code className={classes.command}>powershell -ExecutionPolicy Bypass -File install.ps1</code>
+    <Command>powershell -ExecutionPolicy Bypass -File install.ps1</Command>
   </>,
   <>
     Right-click a document, choose <b>Show more options</b> → <b>Convert to audio (Ava)</b> and pick a speed.
@@ -41,7 +42,7 @@ const install = [
 const uninstall = [
   <>
     Right-click inside the doc-to-audio folder, choose <b>Open in Terminal</b> and run:
-    <code className={classes.command}>powershell -ExecutionPolicy Bypass -File uninstall.ps1</code>
+    <Command>powershell -ExecutionPolicy Bypass -File uninstall.ps1</Command>
   </>,
   <>This removes the right-click menu and the Python environment it set up.</>,
   <>Delete the doc-to-audio folder to remove the rest.</>,

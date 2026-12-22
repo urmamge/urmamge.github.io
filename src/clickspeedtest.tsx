@@ -85,7 +85,7 @@ mount(
           That also eats drag clicks, in every app. If your drags come out a lot shorter than they should, put this in{' '}
           <code className={classes.path}>/etc/libinput/local-overrides.quirks</code> and restart:
         </Text>
-        <code className={`${classes.command} ${classes.fileBlock}`}>
+        <code className={classes.command}>
           {'[Drag clicking]\nMatchUdevType=mouse\nModelBouncingKeys=1'}
         </code>
       </Panel>
