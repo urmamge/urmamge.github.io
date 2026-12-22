@@ -194,7 +194,7 @@ Nothing here touches anything real.
 **Expected:** each back link names the page you came from, and you end up on the portfolio instead of going round in circles.
 
 ### back-forward-refresh
-**Steps:** click through three pages, go back twice, forward once, then refresh. Scroll down the portfolio and refresh that a few times, then do the same on a long wishlist. Last, visit the portfolio twice with Apps in between, scroll to a different place each time, and go back through both.
+**Steps:** click through three pages, go back twice, forward once, then refresh. Scroll down the portfolio and refresh that a few times, then do the same on a long wishlist, once as a visitor and once just after logging in, and at the bottom of Overwatch Bot's page, where the changelog loads late. Last, visit the portfolio twice with Apps in between, scroll to a different place each time, and go back through both.
 
 **Expected:** the right page shows each time. Refreshing and going back keep your place on the page, and each visit to the portfolio keeps its own.
 

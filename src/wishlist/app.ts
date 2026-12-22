@@ -573,13 +573,11 @@ function checkHash() {
   if (location.hash === '#owner' && !owner) openLogin()
 }
 window.addEventListener('hashchange', checkHash)
+keepPlace()
 if (location.hash === '#owner' && !getOwnerKey()) {
   // The list would be behind the login box, showing the owner what's been bought.
   showProblem("The list says what's been bought, so it's hidden until you've logged in.", 'Show it anyway', tryAgain)
   openLogin()
 } else {
-  void load().then(() => {
-    keepPlace()
-    checkHash()
-  })
+  void load().then(checkHash)
 }
