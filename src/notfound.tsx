@@ -29,7 +29,7 @@ mount(
                   <Icon size={20} stroke={1.6} />
                 </ThemeIcon>
                 <Text fw={600}>{name}</Text>
-                <IconArrowUpRight className={appClasses.arrow} size={18} style={{ marginLeft: 'auto', flexShrink: 0 }} />
+                <IconArrowUpRight className={`${appClasses.arrow} ${classes.arrow}`} size={18} style={{ marginLeft: 'auto', flexShrink: 0 }} />
               </Group>
             </Card>
           ))}

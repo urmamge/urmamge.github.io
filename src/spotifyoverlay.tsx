@@ -104,26 +104,24 @@ mount(
         <Title order={2} fz="h4" mb="md">
           Settings
         </Title>
-        <Table.ScrollContainer minWidth={480}>
-          <Table verticalSpacing="xs" c="dark.1" fz="sm">
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>Setting</Table.Th>
-                <Table.Th>Default</Table.Th>
-                <Table.Th>Notes</Table.Th>
+        <Table className={classes.stackedTable} verticalSpacing="xs" c="dark.1" fz="sm">
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>Setting</Table.Th>
+              <Table.Th>Default</Table.Th>
+              <Table.Th>Notes</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {settings.map(([name, value, notes]) => (
+              <Table.Tr key={name}>
+                <Table.Td fw={500}>{name}</Table.Td>
+                <Table.Td data-label="Default">{value}</Table.Td>
+                <Table.Td c="dark.2">{notes}</Table.Td>
               </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {settings.map(([name, value, notes]) => (
-                <Table.Tr key={name}>
-                  <Table.Td fw={500}>{name}</Table.Td>
-                  <Table.Td>{value}</Table.Td>
-                  <Table.Td c="dark.2">{notes}</Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-        </Table.ScrollContainer>
+            ))}
+          </Table.Tbody>
+        </Table>
       </div>
     </Stack>
   </Subpage>,

@@ -10,7 +10,9 @@ mount(
   <Box className={classes.page}>
     <Container size="sm" py={{ base: 48, sm: 96 }}>
       <Stack align="center" gap="lg" ta="center" className={classes.died}>
-        <Text className={classes.title}>You died!</Text>
+        <Text component="h1" className={classes.title}>
+          You died!
+        </Text>
         <Text className={classes.cause}>You followed a link that fell out of the world</Text>
         <Text className={classes.score}>
           Score: <span>404</span>

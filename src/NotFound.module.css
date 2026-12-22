@@ -26,3 +26,10 @@
     animation: none;
   }
 }
+
+/* On a phone there isn't room for these next to the longer names. */
+@media (max-width: $mantine-breakpoint-xs) {
+  .arrow {
+    display: none;
+  }
+}

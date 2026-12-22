@@ -82,7 +82,7 @@ function SocialCard({ name, handle, icon: Icon, href, live, labelClass }: Social
       padding="md"
       radius="lg"
     >
-      <Group gap="md" wrap="nowrap">
+      <Group gap="sm" wrap="nowrap">
         <ThemeIcon size={40} radius="md" className={classes.socialIcon}>
           <Icon size={22} stroke={1.6} />
         </ThemeIcon>
@@ -96,7 +96,7 @@ function SocialCard({ name, handle, icon: Icon, href, live, labelClass }: Social
               </Badge>
             )}
           </Group>
-          <Text size="xs" c="secondary.2" className={labelClass} truncate>
+          <Text size="xs" c="secondary.2" className={labelClass}>
             {handle}
           </Text>
         </div>
@@ -225,7 +225,7 @@ export default function App({
       <Text className={labelClass} c="secondary.2" size="xs" mb="sm">
         socials
       </Text>
-      <SimpleGrid cols={{ base: 1, xs: socials.length % 3 === 0 ? 3 : 2 }} spacing="md">
+      <SimpleGrid cols={socials.length % 3 === 0 ? { base: 1, md: 3 } : { base: 1, xs: 2 }} spacing="md">
         {socials.map((social) => (
           <SocialCard key={social.name} {...social} labelClass={labelClass} />
         ))}

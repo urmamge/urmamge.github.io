@@ -88,12 +88,42 @@
   color: var(--mantine-color-secondary-2);
 }
 
-/* A slash command in a table: kept on one line, and the table scrolls sideways on phones instead. */
+/* A slash command in a table, kept on one line where there's room. */
 .slashCommand {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.85em;
   white-space: nowrap;
   color: var(--mantine-color-secondary-2);
+}
+
+/* Columns don't fit on a phone, so each row stacks up instead. */
+@media (max-width: $mantine-breakpoint-sm) {
+  .stackedTable thead,
+  .stackedTable td:empty {
+    display: none;
+  }
+
+  .stackedTable tr,
+  .stackedTable td {
+    display: block;
+  }
+
+  .stackedTable tr {
+    padding-block: var(--mantine-spacing-xs);
+  }
+
+  .stackedTable td {
+    padding: 2px 0;
+  }
+
+  .stackedTable td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--mantine-color-dark-2);
+  }
+
+  .slashCommand {
+    white-space: normal;
+  }
 }
 
 .command {

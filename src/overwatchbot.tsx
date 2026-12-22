@@ -182,26 +182,24 @@ mount(
         <Title order={2} fz="h4" mb="md">
           Commands
         </Title>
-        <Table.ScrollContainer minWidth={480}>
-          <Table verticalSpacing="xs" c="dark.1" fz="sm">
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>Command</Table.Th>
-                <Table.Th>What it does</Table.Th>
+        <Table className={classes.stackedTable} verticalSpacing="xs" c="dark.1" fz="sm">
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>Command</Table.Th>
+              <Table.Th>What it does</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {commands.map(([command, description]) => (
+              <Table.Tr key={command}>
+                <Table.Td>
+                  <span className={classes.slashCommand}>{command}</span>
+                </Table.Td>
+                <Table.Td>{description}</Table.Td>
               </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {commands.map(([command, description]) => (
-                <Table.Tr key={command}>
-                  <Table.Td>
-                    <span className={classes.slashCommand}>{command}</span>
-                  </Table.Td>
-                  <Table.Td>{description}</Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-        </Table.ScrollContainer>
+            ))}
+          </Table.Tbody>
+        </Table>
       </div>
 
       <Changelog />

@@ -2,6 +2,7 @@ import { List } from '@mantine/core';
 import { mount } from './render';
 import LegalPage, { LegalLink, LegalList, LegalSection, LegalText } from './LegalPage';
 import { contactEmail } from './links';
+import classes from './Subpage.module.css';
 
 const email = <LegalLink href={`mailto:${contactEmail}`} />;
 
@@ -131,9 +132,12 @@ mount(
         <List.Item>Sign out in Settings › Accounts to delete a login token.</List.Item>
         <List.Item>Use “Open logs folder” in Settings › General to delete chat logs.</List.Item>
         <List.Item>
-          Uninstall the app and delete its folders to remove everything else. On Windows that’s %APPDATA%\com.urmamge.chatplus and
-          %LOCALAPPDATA%\com.urmamge.chatplus. On Linux it’s ~/.config/com.urmamge.chatplus and ~/.local/share/com.urmamge.chatplus. Stream Manager’s
-          folders have com.urmamge.streammanager in place of com.urmamge.chatplus.
+          Uninstall the app and delete its folders to remove everything else. On Windows that’s{' '}
+          <code className={classes.path}>%APPDATA%\com.urmamge.chatplus</code> and{' '}
+          <code className={classes.path}>%LOCALAPPDATA%\com.urmamge.chatplus</code>. On Linux it’s{' '}
+          <code className={classes.path}>~/.config/com.urmamge.chatplus</code> and{' '}
+          <code className={classes.path}>~/.local/share/com.urmamge.chatplus</code>. Stream Manager’s folders have{' '}
+          <code className={classes.path}>com.urmamge.streammanager</code> in place of <code className={classes.path}>com.urmamge.chatplus</code>.
         </List.Item>
       </LegalList>
       <LegalText>I don’t hold any of your data, so there’s nothing for me to delete, but you’re welcome to email {email} with questions.</LegalText>
