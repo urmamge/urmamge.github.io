@@ -2,7 +2,7 @@
 
 Everything matthewhearst.com should do, written as things a visitor would try. They get run in a clean
 Linux VM in Chrome, Firefox and Safari's engine before anything big goes live, and a case gets added
-whenever a feature does. Firefox only gets tested at desktop size.
+whenever a feature does. Firefox only gets tested at desktop size, and Windows has one case of its own.
 
 Ids don't change once they're added, so old test reports still line up.
 
@@ -24,6 +24,7 @@ Ids don't change once they're added, so old test reports still line up.
 | | [steady-loading](#steady-loading) | Pages don't jump around while they load | ✓ | ✓ |
 | | [links-in-text](#links-in-text) | Links in the middle of text look like links | ✓ | ✓ |
 | | [accessibility-scan](#accessibility-scan) | An automated accessibility check finds nothing | ✓ | ✓ |
+| | [windows-edge](#windows-edge) | Every page works in Edge on Windows | ✓ | ✓ |
 | | [discord-file](#discord-file) | Discord can still check the site is mine | | ✓ |
 | Getting around | [home-redirect](#home-redirect) | matthewhearst.com goes to the portfolio | ✓ | ✓ |
 | | [cards-open](#cards-open) | Every card on both main pages goes to the right place | ✓ | ✓ |
@@ -162,9 +163,14 @@ Nothing here touches anything real.
 **Expected:** they're underlined, since the colour alone is easy to miss.
 
 ### accessibility-scan
-**Steps:** run axe on every page in the normal and Christmas themes, and on the wishlist.
+**Steps:** run axe on every page in the normal and Christmas themes, and on everything visitors and the owner see on the wishlist.
 
 **Expected:** nothing, apart from the MOD badge and Super Chat amount in the drawing of the Chat+ window. Those are Twitch's and YouTube's own colours.
+
+### windows-edge
+**Steps:** open every page in Edge on Windows, in a normal window and then as narrow as a phone. Scroll down one and press F5.
+
+**Expected:** no errors or missing pictures, the right font, the same gap down both sides, and nothing scrolls sideways even with Windows' wide scrollbar. F5 keeps your place.
 
 ### discord-file
 **Steps:** open /.well-known/discord on the live site after a deploy.
