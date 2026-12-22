@@ -90,55 +90,60 @@ mount(
     action={<KofiButton />}
     eyebrow="windows & linux app"
     title="Chat+"
-    intro="A chat client for streamers. It puts your Twitch and YouTube chat in one window, and shows them on stream with a built-in OBS overlay."
+    intro="A chat client for streamers. It puts your Twitch and YouTube chats in one window, and shows them on stream with a built-in OBS overlay."
   >
     <Stack gap={48}>
       <Group align="flex-start" gap="xl">
-          <div className={classes.cpWindow} aria-label="Preview of a combined Twitch and YouTube tab in Chat+" role="img">
-            <div className={classes.cpTabs}>
-              <span className={classes.cpTab}>
-                {platformIcon('twitch')}
-                {platformIcon('youtube')}
-                Combined <span className={classes.cpLive} />
-              </span>
-              <span style={{ color: '#8b8b93' }}>+</span>
-            </div>
-            <div className={classes.cpHeader}>
-              urmamge + @urmamge {platformIcon('twitch')}
-              {platformIcon('youtube')}
-            </div>
-            <div className={classes.cpMessages}>
-              {messages.map(({ time, platform, name, colour, text, badge, superChat }) => {
-                const line = (
-                  <>
-                    {!superChat && <span className={classes.cpTime}>{time}</span>}
-                    {platformIcon(platform, Boolean(superChat))}
-                    {badge && <span className={classes.cpBadge}>{badge}</span>}
-                    <span className={classes.cpName} style={{ color: colour }}>
-                      {name}
-                    </span>
-                    : {text}
-                  </>
-                );
-                return superChat ? (
-                  <div key={name} className={classes.cpSuper}>
-                    <span className={classes.cpSuperAmount}>{superChat} Super Chat</span>
-                    {line}
-                  </div>
-                ) : (
-                  <div key={name}>{line}</div>
-                );
-              })}
-            </div>
-            <div className={classes.cpSend}>
-              Send to
-              <div className={classes.cpChips}>
-                <span className={classes.cpChip}>Twitch</span>
-                <span className={classes.cpChip}>YouTube</span>
+          <Stack gap="xs" w="min(360px, 100%)">
+            <div className={classes.cpWindow} aria-label="Preview of a combined Twitch and YouTube tab in Chat+" role="img">
+              <div className={classes.cpTabs}>
+                <span className={classes.cpTab}>
+                  {platformIcon('twitch')}
+                  {platformIcon('youtube')}
+                  Combined <span className={classes.cpLive} />
+                </span>
+                <span style={{ color: '#8b8b93' }}>+</span>
               </div>
-              <div className={classes.cpInput}>Send a message…</div>
+              <div className={classes.cpHeader}>
+                urmamge + @urmamge {platformIcon('twitch')}
+                {platformIcon('youtube')}
+              </div>
+              <div className={classes.cpMessages}>
+                {messages.map(({ time, platform, name, colour, text, badge, superChat }) => {
+                  const line = (
+                    <>
+                      {!superChat && <span className={classes.cpTime}>{time}</span>}
+                      {platformIcon(platform, Boolean(superChat))}
+                      {badge && <span className={classes.cpBadge}>{badge}</span>}
+                      <span className={classes.cpName} style={{ color: colour }}>
+                        {name}
+                      </span>
+                      : {text}
+                    </>
+                  );
+                  return superChat ? (
+                    <div key={name} className={classes.cpSuper}>
+                      <span className={classes.cpSuperAmount}>{superChat} Super Chat</span>
+                      {line}
+                    </div>
+                  ) : (
+                    <div key={name}>{line}</div>
+                  );
+                })}
+              </div>
+              <div className={classes.cpSend}>
+                Send to
+                <div className={classes.cpChips}>
+                  <span className={classes.cpChip}>Twitch</span>
+                  <span className={classes.cpChip}>YouTube</span>
+                </div>
+                <div className={classes.cpInput}>Send a message…</div>
+              </div>
             </div>
-          </div>
+            <Text c="dark.3" size="xs">
+              A combined tab, showing a made-up chat.
+            </Text>
+          </Stack>
 
         <Stack gap="lg" style={{ flex: '1 1 320px' }}>
           <Group gap="sm">

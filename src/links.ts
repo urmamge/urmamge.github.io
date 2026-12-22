@@ -24,14 +24,12 @@ export interface SiteLink {
   href: string;
 }
 
-const portfolio = { description: 'About me and the things I build.', icon: IconUserCircle };
-
 /** The row under the projects on the main pages: the other main page, then sites that live elsewhere. */
 function elsewhereFor(page: 'portfolio' | 'urmamge'): SiteLink[] {
   return [
     page === 'portfolio'
-      ? { name: 'Online Portfolio', href: '/urmamge/', ...portfolio }
-      : { name: 'Portfolio', href: '/portfolio/', ...portfolio },
+      ? { name: 'Online Portfolio', href: '/urmamge/', description: 'My video editing, streams and socials.', icon: IconUserCircle }
+      : { name: 'Portfolio', href: '/portfolio/', description: 'About me and the things I build.', icon: IconUserCircle },
     ...otherSites.map((site) => ({ name: site.name, description: site.description, icon: site.icon, href: projectHref(site) })),
   ];
 }

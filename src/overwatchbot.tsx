@@ -37,7 +37,7 @@ const commands = [
   ['/stats tank input:Controller region:Europe', 'The top 3 Tank heroes by win rate. Add sort to rank them by pick rate or ban rate instead'],
   ['/stats damage', 'The top 3 Damage heroes, with the same options as /stats tank'],
   ['/stats support', 'The top 3 Support heroes, with the same options as /stats tank'],
-  ['/stats hero name:Juno', 'One hero’s win rate, pick rate and ban rate'],
+  ['/stats hero name:Juno', 'One hero’s win rate, pick rate and ban rate. Needs an input and region too'],
 ];
 
 /** A list item, with a leading "/command:" shown in the slash command style. */
@@ -121,7 +121,7 @@ mount(
     action={<KofiButton />}
     eyebrow="discord bot"
     title="Overwatch Bot"
-    intro="A Discord bot that shows the latest Overwatch patch notes, for one role, one hero, Stadium, hotfixes, bug fixes or maps, and can post new patch notes in your server as they come out."
+    intro="A Discord bot that shows the latest Overwatch patch notes, for one role, one hero, Stadium, hotfixes, bug fixes or maps, and can post new patch notes in your server as they come out. It has every hero’s win, pick and ban rates too."
   >
     <Stack gap={48}>
       <div className={classes.chatPreview} aria-label="Preview of the bot replying to /patchnotes" role="img">

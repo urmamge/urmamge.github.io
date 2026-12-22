@@ -15,7 +15,7 @@ const download = `${repo}/releases/latest`;
 const speeds = ['Normal speed', '1.25x speed', '1.5x speed', '2x speed'];
 
 const features = [
-  'Adds a "Convert to audio (Ava)" option to the right-click menu for PDF, Word (.docx), text and Markdown files',
+  'Adds a “Convert to audio (Ava)” option to the right-click menu for PDF, Word (.docx), text and Markdown files',
   'Pick a speed (normal, 1.25x, 1.5x or 2x) and an MP3 appears next to the original, with a notification when it’s done',
   'Reads with Microsoft’s natural-sounding Ava voice',
   'Cleans the text first: drops repeated PDF headers and footers, page numbers and URLs, rejoins broken lines and strips Markdown symbols',
