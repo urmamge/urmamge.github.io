@@ -72,6 +72,8 @@ Ids don't change once they're added, so old test reports still line up.
 | | [wishlist-owner-login](#wishlist-owner-login) | Logging in as the owner | ✓ | ✓ |
 | | [wishlist-owner-add](#wishlist-owner-add) | Adding things | ✓ | ✓ |
 | | [wishlist-owner-edit](#wishlist-owner-edit) | Editing, moving and deleting | ✓ | ✓ |
+| | [wishlist-code-changed](#wishlist-code-changed) | Changing the owner code doesn't give away what's been bought | ✓ | ✓ |
+| | [wishlist-clear-mark](#wishlist-clear-mark) | Clearing a mark nobody can undo | ✓ | ✓ |
 | | [wishlist-keyboard](#wishlist-keyboard) | The bought box works without a mouse | | ✓ |
 | | [wishlist-focus](#wishlist-focus) | You can see what you've tabbed to | | ✓ |
 | | [wishlist-localapi](#wishlist-localapi) | The switch for a local server only works in dev | | ✓ |
@@ -404,9 +406,9 @@ Nothing here touches anything real.
 **Expected:** both work for as long as the page is open.
 
 ### wishlist-owner-login
-**Steps:** go to #owner, try a wrong code, then the right one, refresh, then log out.
+**Steps:** go to #owner, cancel, and press Show it anyway. Go there again, try a wrong code, then too many wrong codes, then the right one. Refresh, then log out, cancelling the first time.
 
-**Expected:** "That code isn't right." for the wrong one. The right one shows the owner view with no hint of what's been bought, and it's still there after a refresh. Logging out goes back to the normal list.
+**Expected:** the list stays hidden until you've logged in or asked for it, because it says what's been bought. "That code isn't right." for the wrong one, and it says to wait 15 minutes after too many. The right one shows the owner view with no hint of what's been bought, and it's still there after a refresh. Logging out warns that you'll see what's been bought, then goes back to the normal list.
 
 ### wishlist-owner-add
 **Steps:** add one from a link, one from a shop that blocks it, and one without a link. Try saving without a name, and double-click Add to list.
@@ -417,6 +419,16 @@ Nothing here touches anything real.
 **Steps:** change a price, move something up, then delete something, cancelling the first time.
 
 **Expected:** the changes stick, and cancelling the delete keeps it.
+
+### wishlist-code-changed
+**Steps:** log in as the owner, change the owner code on the server and refresh. Refresh again, then log in with the new code.
+
+**Expected:** it says to log in again and shows none of the list, because that would say what's been bought. The new code brings back the owner view.
+
+### wishlist-clear-mark
+**Steps:** mark something as bought as a visitor. As the owner, open Edit and press Clear bought mark on that, cancelling the first time, then on something that isn't marked. As someone else, mark the first one, then press Undo as the first visitor.
+
+**Expected:** it says "Cleared, if there was one." for both, and visitors can mark it again. The first visitor can't undo the other person's mark, and it stops saying they marked it.
 
 ### wishlist-keyboard
 **Steps:** open it with Enter, Tab around, then press Esc.

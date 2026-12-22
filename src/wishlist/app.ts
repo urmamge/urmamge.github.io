@@ -142,14 +142,15 @@ function toast(message: string) {
 let owner = false
 let items: Item[] = []
 
-/** Says what went wrong where the list would be, with a button to have another go. */
-function showProblem(message: string) {
-  const again = () => {
-    $('status').textContent = 'Loading…'
-    void load()
-  }
+/** Says what went wrong where the list would be, with a button to do something about it. */
+function showProblem(message: string, label: string, onclick: () => void) {
   $('status').hidden = false
-  $('status').replaceChildren(message, h('button', { class: 'btn', type: 'button', onclick: again }, 'Try again'))
+  $('status').replaceChildren(message, h('button', { class: 'btn', type: 'button', onclick }, label))
+}
+
+function tryAgain() {
+  $('status').textContent = 'Loading…'
+  void load()
 }
 
 let latestLoad = 0
@@ -157,20 +158,21 @@ let latestLoad = 0
 async function load() {
   const thisLoad = ++latestLoad
   const failed = (message: string) => {
-    if (thisLoad === latestLoad) showProblem(message)
+    if (thisLoad === latestLoad) showProblem(message, 'Try again', tryAgain)
   }
   // Without this it says "Loading…" for as long as the server doesn't answer. A late answer still gets shown.
   const tooLong = setTimeout(() => failed(unreachable), 15_000)
   try {
     const sentKey = getOwnerKey()
     const data = await api<{ owner: boolean; items: Item[] }>('/api/items')
+    latestLoad++ // it's answered, so it doesn't matter if another go at it fails later
     if (sentKey && !data.owner) {
-      setOwnerKey(null)
-      toast('Owner code changed, log in again.')
+      // This list says what's been bought, so the owner can't be shown it.
+      showProblem("The owner code's been changed, so you need to log in again.", 'Log in', openLogin)
+      return
     }
     owner = data.owner
     items = data.items
-    latestLoad++ // the list is here, so it doesn't matter if another go at it fails later
     $('status').hidden = true
     render()
   } catch (err) {
@@ -308,6 +310,11 @@ async function unbuy(item: Item) {
     toast("Undone. It's back on the list.")
   } catch (err) {
     toast((err as Error).message)
+    // The owner cleared the mark, and if there's one now it's someone else's.
+    if ((err as ApiError).status === 403) {
+      setClaim(item.id, null)
+      void load()
+    }
   }
 }
 
@@ -338,6 +345,7 @@ $('loginForm').addEventListener('submit', async (e) => {
 })
 
 $('logout').addEventListener('click', () => {
+  if (!confirm("Log out? You'll see what's been bought.")) return
   setOwnerKey(null)
   closeEditor()
   void load()
@@ -505,6 +513,13 @@ function openEditor(item: Item | null, draft?: Draft, blocked = false) {
         save,
         h('button', { class: 'btn ghost', type: 'button', onclick: closeEditor }, 'Cancel'),
       ),
+      item &&
+        h(
+          'div',
+          { class: 'stuck' },
+          h('p', { class: 'hint' }, "If someone marked this as bought by mistake and can't undo it, you can clear the mark. It won't say if there was one."),
+          h('button', { class: 'btn small', type: 'button', onclick: () => clearMark(item) }, 'Clear bought mark'),
+        ),
     ),
   )
 
@@ -542,13 +557,29 @@ async function remove(item: Item) {
   }
 }
 
+async function clearMark(item: Item) {
+  if (!confirm(`Clear the bought mark on "${item.title}"? If someone really has bought it, somebody else could buy it too.`)) return
+  try {
+    await api(`/api/items/${item.id}/clear`, { method: 'POST' })
+    toast('Cleared, if there was one.')
+  } catch (err) {
+    toast((err as Error).message)
+  }
+}
+
 // ---------- start ----------
 
 function checkHash() {
   if (location.hash === '#owner' && !owner) openLogin()
 }
 window.addEventListener('hashchange', checkHash)
-void load().then(() => {
-  keepPlace()
-  checkHash()
-})
+if (location.hash === '#owner' && !getOwnerKey()) {
+  // The list would be behind the login box, showing the owner what's been bought.
+  showProblem("The list says what's been bought, so it's hidden until you've logged in.", 'Show it anyway', tryAgain)
+  openLogin()
+} else {
+  void load().then(() => {
+    keepPlace()
+    checkHash()
+  })
+}
