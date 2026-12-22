@@ -1,5 +1,5 @@
 import { Box, Card, Container, Group, SimpleGrid, Stack, Text, ThemeIcon, Title } from '@mantine/core';
-import { IconArrowUpRight } from '@tabler/icons-react';
+import { IconArrowRight } from '@tabler/icons-react';
 import Footer from './Footer';
 import { everyPage } from './links';
 import { mount } from './render';
@@ -29,7 +29,7 @@ mount(
                   <Icon size={20} stroke={1.6} />
                 </ThemeIcon>
                 <Text fw={600}>{name}</Text>
-                <IconArrowUpRight className={`${appClasses.arrow} ${classes.arrow}`} size={18} style={{ marginLeft: 'auto', flexShrink: 0 }} />
+                <IconArrowRight className={`${appClasses.arrow} ${classes.arrow}`} size={18} style={{ marginLeft: 'auto', flexShrink: 0 }} />
               </Group>
             </Card>
           ))}

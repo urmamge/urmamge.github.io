@@ -16,7 +16,7 @@ mount(
   >
     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
       {projectsOfKind('app').map((project) => (
-        <ProjectCard key={project.name} project={project} />
+        <ProjectCard key={project.name} project={project} order={2} />
       ))}
     </SimpleGrid>
   </Subpage>,

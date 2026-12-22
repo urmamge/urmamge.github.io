@@ -109,7 +109,7 @@ function SocialCard({ name, handle, icon: Icon, href, live, labelClass }: Social
 function AboutSection({ about, labelClass }: { about: About; labelClass: string }) {
   return (
     <Box className={classes.about}>
-      <Text className={labelClass} c="accent.2" size="xs" mb="sm">
+      <Text component="h2" className={labelClass} c="accent.2" size="xs" mb="sm">
         about me
       </Text>
       <Group align="flex-start" justify="space-between" gap="lg" mb="lg">
@@ -204,7 +204,7 @@ export default function App({
 
   const projectsSection = (
     <div>
-      <Text className={labelClass} c="dark.3" size="xs" mb="sm">
+      <Text component="h2" className={labelClass} c="dark.3" size="xs" mb="sm">
         things i've made
       </Text>
       <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="lg">
@@ -222,7 +222,7 @@ export default function App({
 
   const socialsSection = (
     <Box className={classes.socials}>
-      <Text className={labelClass} c="secondary.2" size="xs" mb="sm">
+      <Text component="h2" className={labelClass} c="secondary.2" size="xs" mb="sm">
         socials
       </Text>
       <SimpleGrid cols={socials.length % 3 === 0 ? { base: 1, md: 3 } : { base: 1, xs: 2 }} spacing="md">
@@ -254,7 +254,7 @@ export default function App({
           {socialsFirst ? socialsSection : projectsSection}
           {socialsFirst ? projectsSection : socialsSection}
           <div>
-            <Text className={labelClass} c="dark.3" size="xs" mb="sm">
+            <Text component="h2" className={labelClass} c="dark.3" size="xs" mb="sm">
               by type
             </Text>
             <SimpleGrid cols={{ base: 1, xs: 2, sm: 4 }} spacing="md">
