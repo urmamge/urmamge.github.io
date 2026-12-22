@@ -1,3 +1,9 @@
+.back {
+  display: block;
+  width: fit-content;
+  color: var(--mantine-color-dark-2);
+}
+
 .back:hover {
   color: var(--mantine-color-accent-4);
   text-decoration: none;

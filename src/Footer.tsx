@@ -20,8 +20,8 @@ function ThemePicker({ labelClass }: { labelClass: string }) {
   return (
     <Menu position="top" shadow="md">
       <Menu.Target>
-        <UnstyledButton c="dark.3" fz="sm" className={classes.footerLink}>
-          <Group gap={6}>
+        <UnstyledButton fz="sm" className={classes.footerLink}>
+          <Group gap={6} justify="center">
             <IconPalette size={16} />
             <span className={labelClass}>theme</span>
             {picked ? themes[season].label : `auto (${themes[season].label})`}
@@ -52,11 +52,10 @@ export default function Footer({ labelClass }: { labelClass: string }) {
           key={label}
           href={href}
           {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
-          c="dark.3"
           size="sm"
           className={classes.footerLink}
         >
-          <Group gap={6}>
+          <Group gap={6} justify="center">
             <Icon size={16} />
             <span className={labelClass}>{label}</span>
             {text}

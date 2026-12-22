@@ -59,7 +59,6 @@ export default function Subpage({ back: fallback, eyebrow, title, intro, action,
             event.preventDefault();
             history.back();
           }}
-          c="dark.2"
           size="sm"
           className={classes.back}
         >

@@ -115,6 +115,10 @@
   transform: translate(2px, -2px);
 }
 
+.footerLink {
+  color: var(--mantine-color-dark-3);
+}
+
 .footerLink:hover {
   color: var(--mantine-color-accent-4);
 }
