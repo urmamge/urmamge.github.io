@@ -64,7 +64,7 @@ const settings = [
 /** matthewhearst.com/plugins/beatmarker */
 mount(
   <Subpage
-    back={{ href: '/portfolio/', label: 'Back to portfolio' }}
+    back={{ href: '/plugins/', label: 'Back to plugins' }}
     action={<KofiButton />}
     eyebrow="davinci resolve plugin"
     title="DaVinci Beat Marker"

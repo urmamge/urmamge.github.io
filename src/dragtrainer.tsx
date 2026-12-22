@@ -56,7 +56,7 @@ const safety = [
 /** matthewhearst.com/apps/dragtrainer */
 mount(
   <Subpage
-    back={{ href: '/portfolio/', label: 'Back to portfolio' }}
+    back={{ href: '/apps/', label: 'Back to apps' }}
     action={<KofiButton />}
     eyebrow="windows app"
     title="Drag Trainer"

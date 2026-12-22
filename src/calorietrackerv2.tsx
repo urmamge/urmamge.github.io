@@ -32,7 +32,7 @@ const howItWorks = [
 /** matthewhearst.com/apps/calorietrackerv2 */
 mount(
   <Subpage
-    back={{ href: '/portfolio/', label: 'Back to portfolio' }}
+    back={{ href: '/apps/', label: 'Back to apps' }}
     action={<KofiButton />}
     eyebrow="windows app"
     title="Calorie Tracker v2"

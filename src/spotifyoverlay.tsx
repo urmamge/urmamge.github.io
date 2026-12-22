@@ -42,7 +42,7 @@ const steps = [
 /** matthewhearst.com/plugins/spotifyoverlay */
 mount(
   <Subpage
-    back={{ href: '/portfolio/', label: 'Back to portfolio' }}
+    back={{ href: '/plugins/', label: 'Back to plugins' }}
     action={<KofiButton />}
     eyebrow="obs plugin"
     title="Spotify Overlay"

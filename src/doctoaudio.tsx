@@ -51,7 +51,7 @@ const uninstall = [
 /** matthewhearst.com/apps/doctoaudio */
 mount(
   <Subpage
-    back={{ href: '/portfolio/', label: 'Back to portfolio' }}
+    back={{ href: '/apps/', label: 'Back to apps' }}
     action={<KofiButton />}
     eyebrow="windows app"
     title="Doc to Audio"

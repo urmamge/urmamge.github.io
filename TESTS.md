@@ -159,9 +159,9 @@ Nothing here touches anything real.
 ## Getting around
 
 ### home-redirect
-**Steps:** open the site with no path, and again with a #part on the end.
+**Steps:** open the site with no path, and again with `?theme=easter#top` on the end.
 
-**Expected:** the portfolio opens, and the #part is kept.
+**Expected:** the portfolio opens, and what was on the end is kept.
 
 ### cards-open
 **Steps:** click every card on the portfolio and urmamge pages.
@@ -169,9 +169,9 @@ Nothing here touches anything real.
 **Expected:** projects and listing pages open with the right heading. Other people's sites and my other sites open in a new tab.
 
 ### back-link-direct
-**Steps:** open a project page, a policy and a listing page from a link, then press the back link.
+**Steps:** open every project page, a policy and a listing page straight from a link, then keep pressing the back link.
 
-**Expected:** it goes to the listing page or portfolio named in the link.
+**Expected:** a policy goes to its app, a project to its listing page (apps, bots or plugins), and a listing page to the portfolio. It never goes round in circles.
 
 ### back-link-remembers
 **Steps:** go portfolio, Bots, Overwatch Bot, then press the back link twice.
@@ -416,6 +416,6 @@ Nothing here touches anything real.
 **Expected:** it still asks the real server, not the visitor's own computer.
 
 ### wishlist-christmas
-**Steps:** open the Christmas version.
+**Steps:** open the Christmas version and mark something as bought.
 
-**Expected:** same list in the Christmas colours. Neither version shows up in search engines.
+**Expected:** same list in the Christmas colours, and the thank you message is easy to read in both versions. Neither one shows up in search engines.

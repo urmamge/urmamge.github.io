@@ -20,7 +20,8 @@ function backLink(fallback: SubpageProps['back']): SubpageProps['back'] {
   try {
     const from = new URL(document.referrer);
     const path = from.pathname.endsWith('/') ? from.pathname : `${from.pathname}/`;
-    if (from.origin !== location.origin || path === location.pathname) return fallback;
+    // A listing page opened from one of its own projects still goes up, or the two would point at each other.
+    if (from.origin !== location.origin || path.startsWith(location.pathname)) return fallback;
     const name = pageNames[path];
     return name ? { href: path, label: `Back to ${name}` } : fallback;
   } catch {

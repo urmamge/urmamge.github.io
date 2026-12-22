@@ -117,7 +117,7 @@ function Changelog() {
 /** matthewhearst.com/bots/overwatchbot */
 mount(
   <Subpage
-    back={{ href: '/portfolio/', label: 'Back to portfolio' }}
+    back={{ href: '/bots/', label: 'Back to bots' }}
     action={<KofiButton />}
     eyebrow="discord bot"
     title="Overwatch Bot"
