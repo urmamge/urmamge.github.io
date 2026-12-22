@@ -84,12 +84,14 @@ mount(
         <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="secondary.6" size="md" leftSection={<IconBrandGithub size={18} />}>
           View on GitHub
         </Button>
-        <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
-          Windows only
-        </Badge>
-        <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
-          Needs internet
-        </Badge>
+        <Group gap="sm">
+          <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
+            Windows only
+          </Badge>
+          <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
+            Needs internet
+          </Badge>
+        </Group>
       </Group>
 
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">

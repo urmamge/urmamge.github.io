@@ -153,12 +153,14 @@ mount(
             <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="secondary.6" size="md" leftSection={<IconBrandGithub size={18} />}>
               View on GitHub
             </Button>
-            <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
-              Windows & Linux
-            </Badge>
-            <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
-              Free & open source
-            </Badge>
+            <Group gap="sm">
+              <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
+                Windows & Linux
+              </Badge>
+              <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
+                Free & open source
+              </Badge>
+            </Group>
           </Group>
 
           <Text c="dark.2" size="sm">

@@ -18,6 +18,12 @@
   text-transform: none;
 }
 
+/* Badges that only say something shouldn't look like the buttons beside them. */
+.label[data-variant='outline'] {
+  border-color: var(--mantine-color-dark-4);
+  color: var(--mantine-color-dark-1);
+}
+
 .name {
   font-size: clamp(2.5rem, 8vw, 4rem);
   line-height: 1;
