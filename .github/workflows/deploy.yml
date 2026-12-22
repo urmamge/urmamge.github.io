@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    # GitHub Pages on a free account needs a public repo; skip until then.
+    # GitHub Pages needs a public repo on a free account, so this does nothing if it's ever made private.
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:

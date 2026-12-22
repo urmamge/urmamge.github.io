@@ -9,7 +9,7 @@ Built with Vite, React, TypeScript and [Mantine](https://mantine.dev).
 | Page | What's on it |
 | --- | --- |
 | `/portfolio/` | Main page: about me, my projects and socials |
-| `/urmamge/` | The "online" version of my portfolio, focused on my online life |
+| `/urmamge/` | The "online" version of my portfolio, with my video editing, streams and socials |
 | `/repos/` | My public GitHub repos, listed from GitHub every time the site builds |
 | `/apps/rankedstats/` | Ranked Stats, an MCSR Ranked stats app for Windows and Linux |
 | `/apps/chatplus/` | Chat+, Twitch and YouTube chat in one window with an OBS overlay |
@@ -17,7 +17,7 @@ Built with Vite, React, TypeScript and [Mantine](https://mantine.dev).
 | `/apps/dragtrainer/` | Drag Trainer, a Windows app for learning to drag click |
 | `/apps/clickspeedtest/` | Click Speed Test, a tiny CPS test and drag click counter |
 | `/apps/doctoaudio/` | Doc to Audio, which turns a PDF, Word, text or Markdown file into an MP3 from the right-click menu |
-| `/bots/overwatchbot/` | Overwatch Bot, a Discord bot for Overwatch patch notes |
+| `/bots/overwatchbot/` | Overwatch Bot, a Discord bot for Overwatch patch notes and hero stats |
 | `/plugins/spotifyoverlay/` | Spotify Overlay, an OBS plugin that shows the song playing in Spotify |
 | `/plugins/beatmarker/` | DaVinci Beat Marker, a DaVinci Resolve plugin that puts beat and bar markers on your song clip |
 | `/calorietracker/` | Web version of my calorie tracker, for logging food and checking my history from anywhere |
@@ -25,7 +25,7 @@ Built with Vite, React, TypeScript and [Mantine](https://mantine.dev).
 
 ## Adding a project
 
-Add it to `src/projects.ts` and it shows up on the main pages, its listing page and the Repos page. If it gets its own page, that's an `index.html` in a folder (the build finds it), a file in `src/`, and an entry in `scripts/og-pages.ts` followed by `npm run og` for its link preview.
+Add it to `src/projects.ts` and it shows up on its listing page, and on the main pages if it has its own page or it's a site. The Repos page lists what's on GitHub, but uses the names and descriptions from there. If it gets its own page, that's an `index.html` in a folder (the build finds it), a file in `src/`, and an entry in `scripts/og-pages.ts` followed by `npm run og` for its link preview.
 
 ## Seasonal themes
 

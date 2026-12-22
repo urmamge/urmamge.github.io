@@ -10,7 +10,7 @@
 }
 
 /* Small labels and badges, shown as written (Mantine's badges are uppercase otherwise). Lowercase looks
-   smaller than the capitals they used to be in, so label text is a size up: xs is sm, sm is md. */
+   smaller than capitals, so label text is a size up: xs is sm, sm is md. */
 .label {
   --mantine-font-size-xs: calc(0.875rem * var(--mantine-scale));
   --mantine-font-size-sm: calc(1rem * var(--mantine-scale));

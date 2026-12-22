@@ -2,7 +2,7 @@ import { Button } from '@mantine/core';
 import { IconCoffee } from '@tabler/icons-react';
 import { kofiUrl } from './links';
 
-/** Small "support me" link to Ko-fi, for the top of plugin pages. */
+/** Small "support me" link to Ko-fi, beside the title on listing and project pages. */
 export default function KofiButton() {
   return (
     <Button
