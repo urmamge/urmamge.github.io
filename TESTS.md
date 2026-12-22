@@ -15,6 +15,7 @@ Ids don't change once they're added, so old test reports still line up.
 | | [link-previews](#link-previews) | Every page has a title, description and preview picture | ✓ | ✓ |
 | | [outside-links](#outside-links) | Links to other sites still work | | ✓ |
 | | [small-phone](#small-phone) | Nothing runs off the side on a small phone | ✓ | |
+| | [tablet](#tablet) | Nothing gets cut off on a tablet | | ✓ |
 | | [tables-on-phone](#tables-on-phone) | Tables can be read on a phone | ✓ | |
 | | [zoom-200](#zoom-200) | Still usable zoomed in to 200% | | ✓ |
 | | [light-mode-visitor](#light-mode-visitor) | Same dark site for someone who's in light mode | ✓ | ✓ |
@@ -116,6 +117,11 @@ Nothing here touches anything real.
 **Steps:** open every page on a phone that's 320px wide.
 
 **Expected:** everything fits, with nothing cut off or scrolling sideways.
+
+### tablet
+**Steps:** open every page at 768px and 1024px wide, like an iPad held upright and sideways.
+
+**Expected:** everything fits, with no text cut off and nothing scrolling sideways.
 
 ### tables-on-phone
 **Steps:** open the Overwatch Bot, Spotify Overlay and Beat Marker pages on a phone and find the tables.
@@ -303,7 +309,7 @@ Nothing here touches anything real.
 ## Keyboard
 
 ### keyboard-tab
-**Steps:** press Tab all the way through the portfolio, Stream Manager, "lost" and death screen pages.
+**Steps:** press Tab all the way through the portfolio, Stream Manager, repos, "lost" and death screen pages, then try the other themes.
 
 **Expected:** every link and button gets a turn, in order, and it's obvious which one you're on.
 
@@ -357,14 +363,14 @@ Nothing here touches anything real.
 **Expected:** it says why it didn't work, the button can't be pressed again, and the list updates to show it's taken.
 
 ### wishlist-server-down
-**Steps:** open it with the server down.
+**Steps:** open it with the server down and press Try again, then bring the server back and press it again.
 
-**Expected:** "Couldn't reach the wishlist. Check your connection and try again."
+**Expected:** "Couldn't reach the wishlist. Check your connection and try again." both times, then the list loads.
 
 ### wishlist-no-answer
 **Steps:** open it with a server that takes the request and never replies, then with one that takes 17 seconds.
 
-**Expected:** after 15 seconds it says it couldn't reach the wishlist. If the list turns up late, it still gets shown.
+**Expected:** after 15 seconds it says it couldn't reach the wishlist. If the list turns up late, it still gets shown, even if you've pressed Try again.
 
 ### wishlist-buy-offline
 **Steps:** open the list, go offline, confirm, go back online and confirm again.
@@ -377,9 +383,9 @@ Nothing here touches anything real.
 **Expected:** it says it's already marked and it was probably you, not that someone else bought it.
 
 ### wishlist-odd-names
-**Steps:** put a very long name, a long word with no spaces, emoji, accents and `<script>alert(1)</script>` on the list.
+**Steps:** put a very long name, a long word with no spaces, emoji, accents, `<script>alert(1)</script>` and a tall, thin picture on the list.
 
-**Expected:** they all show as plain text and fit on the card.
+**Expected:** the names all show as plain text and fit on the card, and the picture's box is still square.
 
 ### wishlist-broken-picture
 **Steps:** have an item whose picture doesn't exist any more.
