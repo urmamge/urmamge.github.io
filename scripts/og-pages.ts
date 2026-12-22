@@ -26,7 +26,7 @@ export const ogPages: OgPage[] = [
     html: 'portfolio/index.html',
     eyebrow: "hi, i'm",
     title: 'Matthew Hearst',
-    text: "Software Engineering student at Queen's University Belfast. I build practical tools, from Discord bots to OBS plugins and web apps.",
+    text: "Software Engineering student at Queen's University Belfast. I make desktop apps, Discord bots and OBS plugins.",
     icon: 'face',
   },
   {

@@ -5,7 +5,7 @@ import { render } from './render';
 render({
   name: 'Matthew Hearst',
   tagline:
-    "Software Engineering student at Queen's University Belfast. I build practical tools, from Discord bots to OBS plugins and web apps.",
+    "Software Engineering student at Queen's University Belfast. I make desktop apps, Discord bots and OBS plugins.",
   about: portfolioAbout,
   elsewhere: portfolioElsewhere,
   socials: portfolioSocials,

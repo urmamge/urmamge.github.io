@@ -19,7 +19,7 @@ export interface About {
 /** About section on matthewhearst.com/portfolio */
 export const portfolioAbout: About = {
   paragraphs: [
-    "I'm a final-year Software Engineering student at Queen's University Belfast. I like building small, practical tools that fix problems I actually run into, like a calorie tracker, a document-to-audio converter and an OBS plugin for my streams.",
+    "I'm a final-year Software Engineering student at Queen's University Belfast. I like building small, practical tools that fix problems I actually run into, like a stats app for Minecraft speedrunning, a Twitch and YouTube chat client for my streams and a drag clicking trainer.",
     "I'm looking for a graduate software engineering role and I'm open to freelance work. If you think I could help, get in touch.",
   ],
   facts: [
@@ -28,7 +28,7 @@ export const portfolioAbout: About = {
     { label: 'Open to', value: 'Graduate roles, freelance work' },
   ],
   skillsLabel: "Languages I've worked with",
-  skills: ['JavaScript', 'TypeScript', 'Java', 'C#'],
+  skills: ['TypeScript', 'JavaScript', 'Rust', 'Python', 'Java', 'C#'],
   // TODO: set to '/cv.pdf' (and add public/cv.pdf) once the CV is ready
 };
 
