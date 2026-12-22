@@ -1,9 +1,9 @@
 // Wishlist page (wishlist/<number>/). Talks to the wishlist API Worker (repo urmamge/wishlist, src/worker.ts).
 import './wishlist.css'
 
-// The real list everywhere, including `npm run dev`. Add ?localapi to the address to use
-// a local Worker instead (`npm run dev` in the wishlist repo, port 18799).
-const LOCAL_API = new URLSearchParams(location.search).has('localapi')
+// The real list everywhere, including `npm run dev`. There you can add ?localapi to the address to use
+// a local Worker instead (`npm run dev` in the wishlist repo, port 18799). The live site ignores it.
+const LOCAL_API = import.meta.env.DEV && new URLSearchParams(location.search).has('localapi')
 const API = LOCAL_API ? 'http://localhost:18799' : 'https://wishlist-api.matthewhearst.com'
 const OWNER_KEY = 'wishlist-owner-key'
 const CLAIMS_KEY = 'wishlist-claims'
