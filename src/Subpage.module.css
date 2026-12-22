@@ -84,7 +84,7 @@
 .path {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.85em;
-  word-break: break-all;
+  overflow-wrap: anywhere;
   color: var(--mantine-color-secondary-2);
 }
 
@@ -306,6 +306,21 @@
 .screenshot {
   display: block;
   width: 100%;
+  height: auto;
+  border-radius: var(--mantine-radius-lg);
+  border: 1px solid alpha(var(--mantine-color-accent-1), 0.16);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* A file to copy, several lines long. */
+.fileBlock {
+  white-space: pre;
+}
+
+/* Small app screenshots, shown at their real size so the text stays sharp. */
+.smallShot {
+  display: block;
+  max-width: 100%;
   height: auto;
   border-radius: var(--mantine-radius-lg);
   border: 1px solid alpha(var(--mantine-color-accent-1), 0.16);

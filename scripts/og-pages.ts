@@ -66,6 +66,20 @@ export const ogPages: OgPage[] = [
     icon: 'apps',
   },
   {
+    html: 'apps/rankedstats/index.html',
+    eyebrow: 'windows & linux app',
+    title: 'Ranked Stats',
+    text: 'MCSR Ranked stats with splits, private rooms, comparisons and OBS overlays.',
+    icon: 'chart-bar',
+  },
+  {
+    html: 'apps/clickspeedtest/index.html',
+    eyebrow: 'windows & linux app',
+    title: 'Click Speed Test',
+    text: 'A tiny CPS test and drag click counter.',
+    icon: 'click',
+  },
+  {
     html: 'apps/doctoaudio/index.html',
     eyebrow: 'windows app',
     title: 'Doc to Audio',

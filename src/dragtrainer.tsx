@@ -1,4 +1,4 @@
-import { Badge, Button, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Badge, Button, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { IconBrandGithub, IconDownload, IconHandFinger } from '@tabler/icons-react';
 import { mount } from './render';
 import KofiButton from './KofiButton';
@@ -170,6 +170,14 @@ mount(
           ))}
         </Stack>
       </div>
+
+      <Text c="dark.2" size="sm">
+        <b>Want something smaller?</b>{' '}
+        <Anchor href="/apps/clickspeedtest/" c="accent.4" inherit>
+          Click Speed Test
+        </Anchor>{' '}
+        is a tiny CPS test and drag click counter, for Windows and Linux.
+      </Text>
 
       <Text c="dark.3" size="sm">
         Some game servers limit or flag very high CPS, so check the rules where you play.
