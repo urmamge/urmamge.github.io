@@ -211,5 +211,7 @@ export default defineConfig({
   server: { port: 5173, strictPort: true },
   build: {
     rollupOptions: { input: findPages() },
+    // React, Mantine and the icons all ask for their licence to go with copies of them.
+    license: { fileName: 'licences.md' },
   },
 })
