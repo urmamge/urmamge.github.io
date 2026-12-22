@@ -408,7 +408,7 @@ Nothing here touches anything real.
 ### wishlist-owner-login
 **Steps:** go to #owner, cancel, and press Show it anyway. Go there again, try a wrong code, then too many wrong codes, then the right one. Refresh, then log out, cancelling the first time.
 
-**Expected:** the list stays hidden until you've logged in or asked for it, because it says what's been bought. "That code isn't right." for the wrong one, and it says to wait 15 minutes after too many. The right one shows the owner view with no hint of what's been bought, and it's still there after a refresh. Logging out warns that you'll see what's been bought, then goes back to the normal list.
+**Expected:** the list stays hidden until you've logged in or asked for it, because it says what's been bought. "That code isn't right." for the wrong one, and it says to wait 15 minutes after too many. The right one shows the owner view with no hint of what's been bought, and says that's only in this browser. It's still there after a refresh. Logging out warns that you'll see what's been bought, then goes back to the normal list.
 
 ### wishlist-owner-add
 **Steps:** add one from a link, one from a shop that blocks it, and one without a link. Try saving without a name, and double-click Add to list.

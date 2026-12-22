@@ -337,7 +337,7 @@ $('loginForm').addEventListener('submit', async (e) => {
     $<HTMLDialogElement>('loginDialog').close()
     history.replaceState(history.state, '', location.pathname + location.search)
     await load()
-    toast('Logged in. Bought marks are now hidden on this device.')
+    toast('Logged in. Bought marks are now hidden in this browser.')
   } catch (err) {
     setOwnerKey(previous)
     $('loginErr').textContent = (err as ApiError).status === 401 ? "That code isn't right." : (err as Error).message
