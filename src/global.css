@@ -3,6 +3,23 @@ body {
   background: none;
 }
 
+/* No single words left alone on the last line, in browsers that can do it. */
+p,
+li {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Mantine's own outline colour is the accent, which is red on red at Christmas and on Valentine's. */
+.mantine-focus-auto:focus-visible {
+  outline-color: var(--mantine-color-secondary-2);
+}
+
 /* Links in the middle of text. In some themes they're nearly the same colour as the text, so they're underlined too. */
 a[data-inherit] {
   text-decoration: underline;
