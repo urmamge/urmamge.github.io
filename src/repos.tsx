@@ -1,5 +1,5 @@
 import { Anchor, Card, Group, SimpleGrid, Text } from '@mantine/core';
-import { IconArrowRight, IconBrandGithub } from '@tabler/icons-react';
+import { IconArrowRight, IconArrowUpRight, IconBrandGithub } from '@tabler/icons-react';
 import repos from 'virtual:repos';
 import { mount } from './render';
 import KofiButton from './KofiButton';
@@ -75,7 +75,7 @@ mount(
                     c="secondary.2"
                   >
                     <Group gap={4} wrap="nowrap">
-                      {project.page ? 'Its page' : 'The site'} <IconArrowRight size={12} />
+                      {project.page ? 'Its page' : 'The site'} {project.url?.startsWith('http') ? <IconArrowUpRight size={12} /> : <IconArrowRight size={12} />}
                     </Group>
                   </Anchor>
                 )}

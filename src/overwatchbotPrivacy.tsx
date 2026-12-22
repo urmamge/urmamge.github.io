@@ -2,6 +2,7 @@ import { List } from '@mantine/core';
 import { mount } from './render';
 import LegalPage, { LegalLink, LegalList, LegalSection, LegalText } from './LegalPage';
 import { contactEmail } from './links';
+import classes from './Subpage.module.css';
 
 const email = <LegalLink href={`mailto:${contactEmail}`} />;
 
@@ -33,7 +34,7 @@ mount(
       </LegalText>
       <LegalList>
         <List.Item>
-          someone runs <code>/autopost off</code>,
+          someone runs <code className={classes.slashCommand}>/autopost off</code>,
         </List.Item>
         <List.Item>the bot is removed from the server, or</List.Item>
         <List.Item>the channel is deleted or the bot can no longer see it.</List.Item>
@@ -64,7 +65,7 @@ mount(
     <LegalSection heading="Your choices">
       <LegalList>
         <List.Item>
-          Run <code>/autopost off</code> to delete your server’s /autopost settings.
+          Run <code className={classes.slashCommand}>/autopost off</code> to delete your server’s /autopost settings.
         </List.Item>
         <List.Item>
           Remove the bot from your server, or from your account under User Settings › Authorized Apps, to stop it getting any information about you.

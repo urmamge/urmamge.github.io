@@ -21,7 +21,7 @@ mount(
         <Text c="dark.2" maw={440}>
           This place doesn't exist. Pick somewhere else to go instead.
         </Text>
-        <SimpleGrid cols={{ base: 2, sm: 3 }} spacing="md" w="100%" mt="lg">
+        <SimpleGrid cols={{ base: 2, sm: 3 }} spacing="md" w="100%" mt="lg" className={classes.places}>
           {everyPage.map(({ name, icon: Icon, href }) => (
             <Card key={href} component="a" href={href} className={appClasses.card} padding="md" radius="lg">
               <Group gap="sm" wrap="nowrap">

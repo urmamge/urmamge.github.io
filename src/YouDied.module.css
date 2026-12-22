@@ -1,4 +1,7 @@
 .page {
+  /* The footer's grey, a step lighter to read on the red. */
+  --mantine-color-dark-3: var(--mantine-color-dark-2);
+
   min-height: 100vh;
   background:
     linear-gradient(rgba(80, 0, 0, 0.75), rgba(160, 20, 20, 0.6)),
