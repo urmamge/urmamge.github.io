@@ -23,7 +23,7 @@ mount(
       <LegalText>
         <b>When you use a command or press a button.</b> Discord sends the bot your account details (like your user ID and username), the ID of the
         server and channel you used it in, and what you picked or typed. That includes half-typed hero, map and rank names, so it can suggest the
-        rest. Apart from the next two things, the bot uses this only to send you a reply.
+        rest. Apart from what’s below, the bot uses this only to send you a reply.
       </LegalText>
       <LegalText>
         <b>Multi-page replies.</b> When a reply has page buttons, the bot keeps your user ID and the reply’s ID in memory for 15 minutes, so only you
@@ -44,7 +44,7 @@ mount(
         <List.Item>the bot is removed from the server, or</List.Item>
         <List.Item>the channel is deleted or the bot can no longer see it.</List.Item>
       </LegalList>
-      <LegalText>If the file they’re saved in ever gets damaged, they stay in it until it’s been fixed.</LegalText>
+      <LegalText>If the file they’re saved in ever gets damaged, they can’t be deleted until it’s been fixed.</LegalText>
       <LegalText>
         <b>Error logs.</b> If something goes wrong, details of the error are written to the bot’s log so it can be fixed. These can include a server,
         channel or role ID, or what was picked or typed in a command. They’re only used for fixing problems.
