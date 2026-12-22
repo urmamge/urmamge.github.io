@@ -9,7 +9,7 @@ mount(
     back={{ href: '/bots/overwatchbot/', label: 'Back to Overwatch Bot' }}
     eyebrow="overwatch bot"
     title="Terms of Service"
-    updated="18 October 2026"
+    updated="22 December 2026"
   >
     <LegalText>
       These terms cover your use of Overwatch Bot (“the bot”), which is run by urmamge Productions (Matthew Hearst). By adding or using the bot, you agree to them. If you
@@ -36,8 +36,8 @@ mount(
     <LegalSection heading="No guarantees">
       <LegalText>The bot is provided “as is”. It may go offline, change, or stop running at any time, with or without notice.</LegalText>
       <LegalText>
-        Patch notes are copied from Blizzard’s website automatically, so they may be incomplete, out of date or formatted wrongly. Check Blizzard’s patch
-        notes page if something looks off.
+        Patch notes and hero stats are copied from Blizzard’s website automatically, so they may be incomplete, out of date or formatted wrongly. Check
+        Blizzard’s own pages if something looks off.
       </LegalText>
     </LegalSection>
 
@@ -50,7 +50,7 @@ mount(
     <LegalSection heading="Not affiliated with Blizzard">
       <LegalText>
         The bot is fan-made and isn’t affiliated with or endorsed by Blizzard Entertainment. Overwatch is a trademark of Blizzard Entertainment, Inc.
-        Patch notes, hero names and images belong to Blizzard.
+        Patch notes, hero stats, hero names and images belong to Blizzard.
       </LegalText>
     </LegalSection>
 

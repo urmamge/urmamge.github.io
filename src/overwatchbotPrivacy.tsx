@@ -12,7 +12,7 @@ mount(
     back={{ href: '/bots/overwatchbot/', label: 'Back to Overwatch Bot' }}
     eyebrow="overwatch bot"
     title="Privacy Policy"
-    updated="18 October 2026"
+    updated="22 December 2026"
   >
     <LegalText>
       This policy explains what information Overwatch Bot (“the bot”) uses and what happens to it. The bot is run by urmamge Productions (Matthew Hearst). If you have a
@@ -21,8 +21,9 @@ mount(
 
     <LegalSection heading="What the bot collects">
       <LegalText>
-        <b>When you use a command or press a button.</b> Discord sends the bot your Discord user ID, the ID of the server and channel you used it in,
-        and the options you picked. The bot uses this only to send you a reply.
+        <b>When you use a command or press a button.</b> Discord sends the bot your account details (like your user ID and username), the ID of the
+        server and channel you used it in, and what you picked or typed. That includes half-typed hero, map and rank names, so it can suggest the
+        rest. The bot uses this only to send you a reply.
       </LegalText>
       <LegalText>
         <b>Multi-page replies.</b> When a reply has page buttons, the bot keeps your user ID and the reply’s ID in memory for 15 minutes, so only you
@@ -40,8 +41,8 @@ mount(
         <List.Item>the channel is deleted or the bot can no longer see it.</List.Item>
       </LegalList>
       <LegalText>
-        <b>Error logs.</b> If something goes wrong, details of the error are written to the bot’s log so it can be fixed. These can include a channel ID.
-        They’re only used for fixing problems.
+        <b>Error logs.</b> If something goes wrong, details of the error are written to the bot’s log so it can be fixed. These can include a channel ID,
+        or what was picked or typed in a command. They’re only used for fixing problems.
       </LegalText>
     </LegalSection>
 
@@ -54,12 +55,15 @@ mount(
     </LegalSection>
 
     <LegalSection heading="Who it’s shared with">
-      <LegalText>Nobody. The information above is never sold, rented or shared.</LegalText>
+      <LegalText>Nobody. Nothing that says who you are is ever sold, rented or shared.</LegalText>
       <LegalText>
         The bot runs on Discord, so everything you do with it also goes through Discord. Discord’s own{' '}
         <LegalLink href="https://discord.com/privacy">privacy policy</LegalLink> covers that.
       </LegalText>
-      <LegalText>The bot downloads patch notes from Blizzard’s website. It doesn’t send Blizzard anything about you.</LegalText>
+      <LegalText>
+        The bot downloads patch notes and hero stats from Blizzard’s website. For <code className={classes.slashCommand}>/stats</code> it asks for the
+        input, region, mode, map and rank you picked, but it doesn’t tell Blizzard who’s asking.
+      </LegalText>
     </LegalSection>
 
     <LegalSection heading="Your choices">
