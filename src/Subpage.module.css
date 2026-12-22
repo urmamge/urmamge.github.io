@@ -451,3 +451,19 @@
   color: #8b8b93;
   font-size: 13px;
 }
+
+/* Repo cards: the repo name's link covers the whole card, and the link to its page sits on top. */
+.repoCard {
+  position: relative;
+}
+
+.repoLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.repoPage {
+  position: relative;
+  z-index: 1;
+}

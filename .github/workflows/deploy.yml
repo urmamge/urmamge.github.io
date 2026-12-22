@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Every morning as well, so the Repos page picks up new repos and changes on GitHub.
+  schedule:
+    - cron: '23 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,10 +32,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
         env:
           # Optional: enables the YouTube "live" badge. Browser key restricted to matthewhearst.com.
           VITE_YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # For listing the repos on the Repos page (vite.config.ts), with a higher limit than anonymous requests.
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

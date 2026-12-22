@@ -117,6 +117,80 @@ document.querySelector('link[rel="icon"]')?.setAttribute('href', icon);
   }
 }
 
+/** Public repos the Repos page leaves out anyway. */
+const hiddenRepos = [
+  // only a readme so far
+  'mcsr-elo-panel',
+  // kept off this site on purpose, in case it's ever made public
+  'mcsr-match-predictions',
+  'mcsr-match-predictions-private',
+]
+
+interface GitHubRepo {
+  name: string
+  description: string | null
+  language: string | null
+  pushed_at: string
+  html_url: string
+  private: boolean
+  fork: boolean
+  archived: boolean
+}
+
+/** My public repos from the GitHub API, newest push first, minus forks, archived repos and hiddenRepos. */
+async function fetchRepos() {
+  const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'site-build' }
+  // In GitHub Actions, so the build isn't stuck with the low limit for anonymous requests.
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  const response = await fetch('https://api.github.com/users/urmamge/repos?type=owner&per_page=100', {
+    headers,
+    signal: AbortSignal.timeout(15_000),
+  })
+  if (!response.ok) throw new Error(`GitHub answered ${response.status} ${response.statusText}`)
+  const repos = (await response.json()) as GitHubRepo[]
+  return repos
+    .filter((repo) => !repo.private && !repo.fork && !repo.archived && !hiddenRepos.includes(repo.name))
+    .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
+    .map((repo) => ({
+      name: repo.name,
+      description: repo.description,
+      language: repo.language,
+      pushedAt: repo.pushed_at,
+      url: repo.html_url,
+    }))
+}
+
+/**
+ * virtual:repos is the list on the Repos page (src/repos.tsx), read from GitHub when the site builds.
+ * The deploy runs every morning as well as on every push, so new repos turn up by themselves.
+ * If GitHub can't be reached the build fails and the last good version stays up. In dev it only warns.
+ */
+function githubRepos(): Plugin {
+  const id = 'virtual:repos'
+  let dev = false
+  let module: Promise<string> | undefined
+  return {
+    name: 'github-repos',
+    configResolved(config) {
+      dev = config.command === 'serve'
+    },
+    resolveId: (source) => (source === id ? `\0${id}` : undefined),
+    load(source) {
+      if (source !== `\0${id}`) return
+      module ??= fetchRepos().then(
+        (repos) => `export default ${JSON.stringify(repos)}`,
+        (error: Error) => {
+          const message = `Couldn't get the repo list from GitHub: ${error.message}`
+          if (!dev) throw new Error(message)
+          console.warn(`${message}. The Repos page will be empty.`)
+          return 'export default []'
+        },
+      )
+      return module
+    },
+  }
+}
+
 /** Every page on the site: each index.html outside node_modules, dist and public, plus the 404 page. */
 function findPages(): Record<string, string> {
   const skip = /(^|[\\/])(node_modules|dist|public|\.git)$/
@@ -132,7 +206,7 @@ function findPages(): Record<string, string> {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), christmasWishlist(), seasonScript(), linkPreviews()],
+  plugins: [react(), christmasWishlist(), seasonScript(), linkPreviews(), githubRepos()],
   // Fixed port so the VS Code "Run website" launch config always finds it.
   server: { port: 5173, strictPort: true },
   build: {
