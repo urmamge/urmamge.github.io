@@ -63,6 +63,7 @@ Ids don't change once they're added, so old test reports still line up.
 | | [wishlist-server-down](#wishlist-server-down) | The wishlist server can't be reached | ✓ | ✓ |
 | | [wishlist-no-answer](#wishlist-no-answer) | The wishlist server never answers | ✓ | ✓ |
 | | [wishlist-buy-offline](#wishlist-buy-offline) | Losing internet while marking something | ✓ | ✓ |
+| | [wishlist-lost-reply](#wishlist-lost-reply) | Losing the connection halfway doesn't look like someone else bought it | ✓ | ✓ |
 | | [wishlist-odd-names](#wishlist-odd-names) | Awkward names | ✓ | ✓ |
 | | [wishlist-broken-picture](#wishlist-broken-picture) | A picture that stopped working | ✓ | ✓ |
 | | [wishlist-no-storage](#wishlist-no-storage) | Works in a browser that blocks storage | ✓ | ✓ |
@@ -369,6 +370,11 @@ Nothing here touches anything real.
 **Steps:** open the list, go offline, confirm, go back online and confirm again.
 
 **Expected:** it says it couldn't reach the wishlist and lets you try again, and the second go works.
+
+### wishlist-lost-reply
+**Steps:** mark something, but cut the connection after the server has saved it and before the answer gets back. Then try again.
+
+**Expected:** it says it's already marked and it was probably you, not that someone else bought it.
 
 ### wishlist-odd-names
 **Steps:** put a very long name, a long word with no spaces, emoji, accents and `<script>alert(1)</script>` on the list.

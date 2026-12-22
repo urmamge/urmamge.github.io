@@ -251,6 +251,9 @@ function askBuy(item: Item) {
   $<HTMLDialogElement>('buyDialog').showModal()
 }
 
+/** Things we asked to mark without hearing back, so it might have gone through anyway. */
+const noAnswer = new Set<string>()
+
 $('buyCancel').addEventListener('click', () => $<HTMLDialogElement>('buyDialog').close())
 $('buyConfirm').addEventListener('click', async () => {
   if (!buying) return
@@ -265,9 +268,14 @@ $('buyConfirm').addEventListener('click', async () => {
     render()
     toast('Marked as bought. Thank you!')
   } catch (err) {
-    const gone = [404, 409].includes((err as ApiError).status)
+    const { status, message } = err as ApiError
+    const gone = [404, 409].includes(status)
     btn.disabled = gone
-    $('buyErr').textContent = (err as Error).message
+    if (status === 0) noAnswer.add(item.id)
+    $('buyErr').textContent =
+      status === 409 && noAnswer.has(item.id)
+        ? "It's already marked as bought. That was probably you, just before the connection dropped."
+        : message
     if (gone) void load()
   }
 })
