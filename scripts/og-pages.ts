@@ -115,6 +115,13 @@ export const ogPages: OgPage[] = [
     icon: 'messages',
   },
   {
+    html: 'apps/streammanager/index.html',
+    eyebrow: 'windows & linux app',
+    title: 'Stream Manager',
+    text: 'Chat+ with a screen for changing your title and category on Twitch and YouTube.',
+    icon: 'broadcast',
+  },
+  {
     html: 'apps/chatplus/privacy-policy/index.html',
     eyebrow: 'chat+',
     title: 'Privacy Policy',

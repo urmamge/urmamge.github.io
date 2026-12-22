@@ -13,6 +13,7 @@ Built with Vite, React, TypeScript and [Mantine](https://mantine.dev).
 | `/repos/` | My public GitHub repos, listed from GitHub every time the site builds |
 | `/apps/rankedstats/` | Ranked Stats, an MCSR Ranked stats app for Windows and Linux |
 | `/apps/chatplus/` | Chat+, Twitch and YouTube chat in one window with an OBS overlay |
+| `/apps/streammanager/` | Stream Manager, Chat+ with a screen for changing your stream's title and category |
 | `/apps/dragtrainer/` | Drag Trainer, a Windows app for learning to drag click |
 | `/apps/clickspeedtest/` | Click Speed Test, a tiny CPS test and drag click counter |
 | `/apps/doctoaudio/` | Doc to Audio, which turns a PDF, Word, text or Markdown file into an MP3 from the right-click menu |

@@ -1,5 +1,5 @@
 import { Anchor, Badge, Button, Group, SimpleGrid, Stack, Text } from '@mantine/core';
-import { IconBrandGithub, IconBrandTwitch, IconBrandYoutubeFilled, IconDownload } from '@tabler/icons-react';
+import { IconBrandGithub, IconBrandTwitch, IconBrandYoutubeFilled, IconBroadcast, IconDownload } from '@tabler/icons-react';
 import { mount } from './render';
 import KofiButton from './KofiButton';
 import Panel from './Panel';
@@ -53,6 +53,13 @@ const install = [
   </>,
   <>
     For the overlay, go to <b>Settings → Overlay → Copy URL</b> and add a Browser Source in OBS with that link.
+  </>,
+  <>
+    On Linux there’s also an OBS plugin that adds your chat to OBS as a dock. The{' '}
+    <Anchor href={`${repo}#download`} target="_blank" rel="noopener noreferrer" c="accent.4" inherit>
+      readme
+    </Anchor>{' '}
+    covers how to install it.
   </>,
 ];
 
@@ -186,12 +193,14 @@ mount(
       </Stack>
 
       <Panel title="Stream Manager">
-        <Text c="dark.1" size="sm">
-          Stream Manager is Chat+ with a Stream screen added: change your stream’s title, Twitch category and tags, and
-          YouTube title, description and category together from one place, with presets and live viewer counts for both.
-          It’s on the same release page. Install one or the other, not both, since they share the overlay and your logins.
-          The first time it starts, it copies Chat+’s settings.
+        <Text c="dark.1" size="sm" mb="md">
+          If you stream, you might want Stream Manager instead. It’s Chat+ with a Stream screen added, where you change your
+          title and category on Twitch and YouTube together and see your viewer counts. Install one or the other, not both,
+          since they share the overlay and your logins.
         </Text>
+        <Button component="a" href="/apps/streammanager/" color="secondary.6" size="sm" leftSection={<IconBroadcast size={16} />}>
+          Stream Manager
+        </Button>
       </Panel>
 
       <Panel title="Install">

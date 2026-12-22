@@ -1,6 +1,7 @@
 import type { Icon } from '@tabler/icons-react';
 import {
   IconBrandSpotify,
+  IconBroadcast,
   IconChartBar,
   IconClick,
   IconDeviceGamepad2,
@@ -54,6 +55,16 @@ export const projects: Project[] = [
     kind: 'app',
     page: '/apps/chatplus/',
     repo: 'chat-plus',
+    platforms: ['Windows', 'Linux'],
+    tech: 'Rust',
+  },
+  {
+    // No repo here, it's built from chat-plus and the Repos page lists that as Chat+.
+    name: 'Stream Manager',
+    description: 'Chat+ with a screen for changing your title and category on Twitch and YouTube.',
+    icon: IconBroadcast,
+    kind: 'app',
+    page: '/apps/streammanager/',
     platforms: ['Windows', 'Linux'],
     tech: 'Rust',
   },
