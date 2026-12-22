@@ -19,7 +19,8 @@ Ids don't change once they're added, so old test reports still line up.
 | | [tables-on-phone](#tables-on-phone) | Tables can be read on a phone | ✓ | |
 | | [zoom-200](#zoom-200) | Still usable zoomed in to 200% | | ✓ |
 | | [light-mode-visitor](#light-mode-visitor) | Same dark site for someone who's in light mode | ✓ | ✓ |
-| | [fonts-blocked](#fonts-blocked) | Readable with Google Fonts blocked | ✓ | ✓ |
+| | [fonts-blocked](#fonts-blocked) | Readable if the fonts don't load | ✓ | ✓ |
+| | [fonts-in-time](#fonts-in-time) | The fonts are there from the start, so nothing moves | ✓ | ✓ |
 | | [steady-loading](#steady-loading) | Pages don't jump around while they load | ✓ | ✓ |
 | | [links-in-text](#links-in-text) | Links in the middle of text look like links | ✓ | ✓ |
 | | [accessibility-scan](#accessibility-scan) | An automated accessibility check finds nothing | ✓ | ✓ |
@@ -139,14 +140,19 @@ Nothing here touches anything real.
 **Expected:** the site is dark with the same colours as usual, and all the text is readable.
 
 ### fonts-blocked
-**Steps:** block Google Fonts and open a few pages.
+**Steps:** block the site's font files and open a few pages.
 
 **Expected:** the text shows straight away in a normal font, and the layout holds together.
+
+### fonts-in-time
+**Steps:** open both main pages, Ranked Stats and the "lost" page in a browser that hasn't been to the site before.
+
+**Expected:** they're in the right font straight away and nothing moves once it's on the screen, because a card that moves while you're clicking it might not open. Nothing gets loaded from Google Fonts.
 
 ### steady-loading
 **Steps:** open the pages with big screenshots (Ranked Stats, Drag Trainer, hand tracking and Calorie Tracker v2) on slow internet and scroll down them.
 
-**Expected:** the text doesn't move when a picture turns up, so Chrome's layout shift score stays under 0.05. It can move a little when the font arrives.
+**Expected:** the text doesn't move when a picture turns up, so Chrome's layout shift score stays under 0.05. It can move a little if the font turns up late.
 
 ### links-in-text
 **Steps:** find the links in the middle of text on the Chat+ page and in its privacy policy, in every theme.

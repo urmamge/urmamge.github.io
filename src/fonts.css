@@ -1,0 +1,15 @@
+/* The fonts, from Google Fonts but kept in public/fonts so they load with the page and nothing jumps when they
+   arrive. Each page's <head> asks for the ones it uses. They cover English and accents like é, and anything else
+   shows in the visitor's own font. */
+@font-face {
+  font-family: Outfit;
+  src: url('/fonts/outfit.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Silkscreen;
+  src: url('/fonts/silkscreen.woff2') format('woff2');
+  font-display: swap;
+}

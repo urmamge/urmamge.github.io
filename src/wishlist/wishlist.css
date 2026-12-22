@@ -1,4 +1,6 @@
 /* Wishlist page (wishlist/<number>/). Two colour sets on the same layout: data-theme on <html>. */
+@import '../fonts.css';
+
 /* Haimiya: matthewhearst.com's normal theme (src/themes.ts), flat background. */
 :root {
   color-scheme: dark;

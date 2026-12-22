@@ -1,3 +1,5 @@
+@import './fonts.css';
+
 /* The page colour goes on <html> (the script in <head>, then siteTheme.tsx), so drop Mantine's body colour. */
 body {
   background: none;
