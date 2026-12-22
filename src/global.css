@@ -8,3 +8,7 @@ a[data-inherit] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+a[data-inherit]:hover {
+  text-decoration-thickness: 2px;
+}
