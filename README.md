@@ -20,7 +20,7 @@ Built with Vite, React, TypeScript and [Mantine](https://mantine.dev).
 | `/bots/overwatchbot/` | Overwatch Bot, a Discord bot for Overwatch patch notes |
 | `/plugins/spotifyoverlay/` | Spotify Overlay, an OBS plugin that shows the song playing in Spotify |
 | `/plugins/beatmarker/` | DaVinci Beat Marker, a DaVinci Resolve plugin that puts beat and bar markers on your song clip |
-| `/calorietracker/` | Personal website to track my calorie history remotely |
+| `/calorietracker/` | Web version of my calorie tracker, for logging food and checking my history from anywhere |
 | `/youdiedmc/` | A Minecraft death screen with "respawn" buttons to the main pages |
 
 ## Adding a project

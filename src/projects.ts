@@ -149,7 +149,7 @@ export const projects: Project[] = [
   },
   {
     name: 'The Rankings',
-    description: 'My rankings of takeaways.',
+    description: 'My rankings of takeaways, badminton kit and video games.',
     icon: IconTrophy,
     kind: 'site',
     url: 'https://rankings.matthewhearst.com',
@@ -159,7 +159,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Calorie Tracker',
-    description: 'Website that shows my calorie and macro history, synced from Calorie Tracker v2.',
+    description: 'Web version of Calorie Tracker v2, synced with the app.',
     icon: IconSalad,
     kind: 'site',
     url: '/calorietracker/',

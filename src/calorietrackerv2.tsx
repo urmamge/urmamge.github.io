@@ -21,10 +21,11 @@ const howItWorks = [
   'A small Node server runs on your PC and keeps every entry in a local SQLite database, so your log works offline',
   'Double-clicking the launcher starts the server and opens the app in its own window. Closing the window shuts the server down',
   <>
-    It can sync to Supabase, which powers the history website at{' '}
+    It can sync with the web version at{' '}
     <Anchor href="/calorietracker/" c="secondary.2">
       matthewhearst.com/calorietracker
-    </Anchor>
+    </Anchor>{' '}
+    through Supabase. It goes both ways, so food logged or deleted on one changes on the other
   </>,
 ];
 

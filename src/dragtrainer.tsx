@@ -151,7 +151,7 @@ mount(
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
         <img
           src="/screenshots/dragtrainer-gaps.png"
-          alt="Gap check mode: a bar for the gap before every click, with a 50ms line and the coach's report"
+          alt="Gap check mode: a bar for the gap before every click, with a 100ms line and the coach's report"
           className={classes.screenshot}
         />
         <img src="/screenshots/dragtrainer-timed.png" alt="A timed CPS test result" className={classes.screenshot} />
