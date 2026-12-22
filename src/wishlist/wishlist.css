@@ -139,7 +139,7 @@ label { display: block; font-size: .85rem; color: var(--muted); margin: 12px 0 4
   position: absolute; inset: 0; display: grid; place-items: center; color: var(--faint);
   font-family: Silkscreen, monospace; font-size: 2.6rem; background: var(--field);
 }
-.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-wrap: break-word; }
 .card .meta { display: flex; justify-content: space-between; gap: 8px; font-size: .82rem; color: var(--muted); }
 .card .price { font-weight: 600; color: var(--ink); font-size: .95rem; }
 .card h2 { font-size: 1rem; font-weight: 600; margin: 0; line-height: 1.35; }
@@ -181,7 +181,7 @@ dialog .err { color: var(--danger); font-size: .88rem; min-height: 1.2em; margin
 .toast {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px);
   background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: .9rem;
-  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px);
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; width: max-content; max-width: calc(100vw - 32px);
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 [hidden] { display: none !important; }

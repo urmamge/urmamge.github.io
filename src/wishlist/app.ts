@@ -100,6 +100,8 @@ class ApiError extends Error {
   }
 }
 
+const unreachable = "Couldn't reach the wishlist. Check your connection and try again."
+
 async function api<T>(path: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
   const headers = new Headers(init.headers)
   const key = getOwnerKey()
@@ -113,7 +115,7 @@ async function api<T>(path: string, init: RequestInit & { json?: unknown } = {})
   try {
     res = await fetch(API + path, { ...init, headers, body: bodyInit })
   } catch {
-    throw new ApiError(0, "Couldn't reach the wishlist. Check your connection and try again.")
+    throw new ApiError(0, unreachable)
   }
   const data = (await res.json().catch(() => ({}))) as T & { error?: string }
   if (!res.ok) throw new ApiError(res.status, data.error ?? 'Something went wrong.')
@@ -140,6 +142,8 @@ let owner = false
 let items: Item[] = []
 
 async function load() {
+  // Without this it says "Loading…" for as long as the server doesn't answer. A late answer still gets shown.
+  const tooLong = setTimeout(() => ($('status').textContent = unreachable), 15_000)
   try {
     const sentKey = getOwnerKey()
     const data = await api<{ owner: boolean; items: Item[] }>('/api/items')
@@ -154,6 +158,8 @@ async function load() {
   } catch (err) {
     $('status').hidden = false
     $('status').textContent = (err as Error).message
+  } finally {
+    clearTimeout(tooLong)
   }
 }
 
@@ -259,9 +265,10 @@ $('buyConfirm').addEventListener('click', async () => {
     render()
     toast('Marked as bought. Thank you!')
   } catch (err) {
-    btn.disabled = false
+    const gone = [404, 409].includes((err as ApiError).status)
+    btn.disabled = gone
     $('buyErr').textContent = (err as Error).message
-    if ((err as ApiError).status === 409 || (err as ApiError).status === 404) void load()
+    if (gone) void load()
   }
 })
 
