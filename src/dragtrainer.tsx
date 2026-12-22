@@ -2,6 +2,7 @@ import { Anchor, Badge, Button, Group, SimpleGrid, Stack, Text, Title } from '@m
 import { IconBrandGithub, IconDownload, IconHandFinger } from '@tabler/icons-react';
 import { mount } from './render';
 import KofiButton from './KofiButton';
+import Panel from './Panel';
 import Steps from './Steps';
 import Subpage from './Subpage';
 import appClasses from './App.module.css';
@@ -45,12 +46,18 @@ const install = [
 
 const safety = [
   'No admin rights, telemetry, accounts or ads, and it doesn’t change any system settings',
-  'Your scores and practice history stay on your PC, in %APPDATA%\\drag-trainer',
+  <>
+    Your scores and practice history stay on your PC, in <code className={classes.path}>%APPDATA%\drag-trainer</code>
+  </>,
   'The only thing it uses the internet for is updates. It checks GitHub for a new version, and you can turn that off in Settings. Updates are signed, and it won’t use one that doesn’t match',
   'It only counts clicks on its own grey pad, not anywhere else',
   'v1.0 never uses your camera. v1.1 only uses it when you turn on hand tracking, and neither version uses your microphone',
   'Every release is built by GitHub Actions from the tagged source, with a SHA256 checksum and a build attestation you can verify',
-  'Closing the window quits it completely. To uninstall, delete Drag-Trainer.exe, and delete the %APPDATA%\\drag-trainer folder to remove your scores and replays too. Windows notifications add a Start Menu shortcut, so delete that as well',
+  <>
+    Closing the window quits it completely. To uninstall, delete Drag-Trainer.exe, and delete the{' '}
+    <code className={classes.path}>%APPDATA%\drag-trainer</code> folder to remove your scores and replays too. Windows
+    notifications add a Start Menu shortcut, so delete that as well
+  </>,
 ];
 
 /** matthewhearst.com/apps/dragtrainer */
@@ -168,18 +175,7 @@ mount(
         <img src="/screenshots/dragtrainer-guide.png" width={1044} height={681} alt="The built-in guide to drag clicking" className={classes.screenshot} />
       </SimpleGrid>
 
-      <div className={classes.panel}>
-        <Title order={2} fz="h4" mb="md">
-          Is it safe?
-        </Title>
-        <Stack gap="sm">
-          {safety.map((line) => (
-            <Text key={line} c="dark.1" size="sm">
-              {line}
-            </Text>
-          ))}
-        </Stack>
-      </div>
+      <Panel title="Is it safe?" lines={safety} />
 
       <Text c="dark.2" size="sm">
         <b>Want something smaller?</b>{' '}

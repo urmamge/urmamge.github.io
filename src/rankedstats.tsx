@@ -50,7 +50,11 @@ const linux = [
 ];
 
 const data = [
-  'Everything stays on your PC, in %APPDATA%\\ranked-stats and %LOCALAPPDATA%\\ranked-stats on Windows and ~/.local/share/ranked-stats on Linux',
+  <>
+    Everything stays on your PC, in <code className={classes.path}>%APPDATA%\ranked-stats</code> and{' '}
+    <code className={classes.path}>%LOCALAPPDATA%\ranked-stats</code> on Windows and{' '}
+    <code className={classes.path}>~/.local/share/ranked-stats</code> on Linux
+  </>,
   'It only talks to the MCSR Ranked API, Mojang for skins (or minotar.net if that doesn’t work), GitHub for updates and the shared comparison data, and Google Fonts for the overlays',
   'Your private key, if you add one, only goes to MCSR Ranked, and the overlay server only listens on your own PC',
   'To move to another PC, copy those folders across. From Windows to Linux, everything in both goes in the one folder',

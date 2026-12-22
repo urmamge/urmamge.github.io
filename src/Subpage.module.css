@@ -75,6 +75,7 @@
 }
 
 .path {
+  display: inline-block;
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.85em;
   overflow-wrap: anywhere;
