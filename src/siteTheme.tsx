@@ -1,6 +1,7 @@
 import { createTheme, MantineProvider } from '@mantine/core';
 import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { pickTheme, type Season } from './season';
+import SeasonEffects from './SeasonEffects';
 import { SiteThemeContext, type SiteThemeState } from './siteThemeContext';
 import { themes, type SiteTheme } from './themes';
 
@@ -63,6 +64,7 @@ export function SiteThemeProvider({ children }: { children: ReactNode }) {
   return (
     <SiteThemeContext.Provider value={state}>
       <MantineProvider theme={mantine} forceColorScheme="dark">
+        <SeasonEffects effect={theme.effect} />
         {children}
       </MantineProvider>
     </SiteThemeContext.Provider>

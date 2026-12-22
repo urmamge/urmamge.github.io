@@ -1,6 +1,6 @@
+/* No background here: <html> has the page colour, so the seasonal effects can show through. */
 .page {
   min-height: 100vh;
-  background: var(--mantine-color-dark-8);
 }
 
 .pixel {

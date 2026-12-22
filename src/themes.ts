@@ -4,6 +4,9 @@ import type { Season } from './season.ts';
 // Each theme's colours come from the skin it wears, the same way the default ones come from
 // the haimiy skin. Plain data, so scripts/og.ts and vite.config.ts can read it too.
 
+/** The little animation behind the page (SeasonEffects.tsx). */
+export type Effect = 'snow' | 'bats' | 'hearts' | 'petals';
+
 export interface SiteTheme {
   /** Name in the footer theme picker. */
   label: string;
@@ -20,8 +23,7 @@ export interface SiteTheme {
   colors: { dark: MantineColorsTuple; accent: MantineColorsTuple; secondary: MantineColorsTuple };
   /** Shade of accent used for filled buttons. Mantine picks black or white text for it. */
   primaryShade: 4 | 5 | 6;
-  /** The little animation behind the page, see SeasonEffects. */
-  effect?: 'snow' | 'bats' | 'hearts' | 'petals';
+  effect?: Effect;
 }
 
 export const themes: Record<Season, SiteTheme> = {
