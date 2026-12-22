@@ -326,3 +326,128 @@
   border: 1px solid alpha(var(--mantine-color-accent-1), 0.16);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
+
+/* A mock of the Chat+ window: a combined Twitch and YouTube tab. The names and messages are made up. */
+.cpWindow {
+  width: min(360px, 100%);
+  overflow: hidden;
+  background: #18181b;
+  border: 1px solid #2e2e33;
+  border-radius: var(--mantine-radius-md);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13.5px;
+  color: #efeff1;
+}
+
+.cpTabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 0;
+  background: #0f0f11;
+}
+
+.cpTab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 6px 6px 0 0;
+  background: #18181b;
+  font-weight: 600;
+}
+
+.cpLive {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #eb0400;
+}
+
+.cpHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #2e2e33;
+  font-weight: 600;
+}
+
+.cpMessages {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+  line-height: 1.4;
+}
+
+.cpTime {
+  margin-right: 6px;
+  color: #8b8b93;
+  font-size: 12px;
+}
+
+.cpIcon {
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: -3px;
+}
+
+.cpBadge {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #00ad03;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  vertical-align: 1px;
+}
+
+.cpName {
+  font-weight: 700;
+}
+
+.cpSuper {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #d00000;
+}
+
+.cpSuperAmount {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.cpSend {
+  padding: 8px 10px 10px;
+  border-top: 1px solid #2e2e33;
+  color: #adadb8;
+  font-size: 12px;
+}
+
+.cpChips {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+
+.cpChip {
+  padding: 1px 9px;
+  border: 1px solid #53535f;
+  border-radius: 999px;
+  color: #efeff1;
+}
+
+.cpInput {
+  padding: 7px 9px;
+  border: 1px solid #3a3a44;
+  border-radius: 6px;
+  color: #8b8b93;
+  font-size: 13px;
+}

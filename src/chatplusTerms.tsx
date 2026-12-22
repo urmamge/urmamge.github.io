@@ -9,11 +9,12 @@ mount(
     back={{ href: '/apps/chatplus/', label: 'Back to Chat+' }}
     eyebrow="chat+"
     title="Terms of Service"
-    updated="8 November 2026"
+    updated="22 December 2026"
   >
     <LegalText>
-      These terms cover your use of Chat+ (“the app”), which is made by urmamge Productions (Matthew Hearst). By using the app, you agree to them. If you
-      don’t agree, please don’t use the app.
+      These terms cover your use of Chat+ and Stream Manager, which is Chat+ with an extra screen for your stream’s details (both called “the app”
+      here). The app is made by urmamge Productions (Matthew Hearst). By using it, you agree to these terms. If you don’t agree, please don’t use
+      the app.
     </LegalText>
 
     <LegalSection heading="Twitch’s and YouTube’s rules still apply">
@@ -33,8 +34,8 @@ mount(
         <List.Item>overload, abuse or get around the limits of Twitch’s or YouTube’s services.</List.Item>
       </LegalList>
       <LegalText>
-        You’re responsible for the messages you send and the moderation actions you take with the app, just as if you’d done them on Twitch or YouTube
-        directly.
+        You’re responsible for the messages you send, the moderation actions you take and the changes you make to your stream’s details with the app,
+        just as if you’d done them on Twitch or YouTube directly.
       </LegalText>
     </LegalSection>
 

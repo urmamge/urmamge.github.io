@@ -109,7 +109,7 @@ export const ogPages: OgPage[] = [
   },
   {
     html: 'apps/chatplus/index.html',
-    eyebrow: 'windows app',
+    eyebrow: 'windows & linux app',
     title: 'Chat+',
     text: 'Twitch and YouTube chat in one window, with a built-in OBS overlay.',
     icon: 'messages',
