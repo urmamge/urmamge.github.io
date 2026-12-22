@@ -59,7 +59,7 @@ const install = [
     <Anchor href={`${repo}#download`} target="_blank" rel="noopener noreferrer" c="accent.4" inherit>
       readme
     </Anchor>{' '}
-    covers how to install it.
+    says how to install it.
   </>,
 ];
 
@@ -195,8 +195,8 @@ mount(
       <Panel title="Stream Manager">
         <Text c="dark.1" size="sm" mb="md">
           If you stream, you might want Stream Manager instead. It’s Chat+ with a Stream screen added, where you change your
-          title and category on Twitch and YouTube together and see your viewer counts. Install one or the other, not both,
-          since they share the overlay and your logins.
+          title and category on Twitch and YouTube together and see your viewer counts. Only install one of them, since
+          they share the overlay and your logins.
         </Text>
         <Button component="a" href="/apps/streammanager/" color="secondary.6" size="sm" leftSection={<IconBroadcast size={16} />}>
           Stream Manager

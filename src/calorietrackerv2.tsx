@@ -25,7 +25,7 @@ const howItWorks = [
     <Anchor href="/calorietracker/" c="secondary.2">
       matthewhearst.com/calorietracker
     </Anchor>{' '}
-    through Supabase. It goes both ways, so food logged or deleted on one changes on the other
+    through Supabase. It goes both ways, so logging or deleting food on one does the same on the other
   </>,
 ];
 

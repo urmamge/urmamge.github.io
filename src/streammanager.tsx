@@ -18,9 +18,8 @@ const streamScreen = [
   'Search for your Twitch category and set your tags',
   'Change the YouTube description and category. It edits the stream that’s live, or your next upcoming one if you haven’t started yet',
   'Save it all as a preset, like one for each game, and load it back next time',
-  'Update stream only sends what you’ve changed, and Undo changes puts back what’s on Twitch and YouTube now',
+  '“Update stream” only sends what you’ve changed, and “Undo changes” puts back what’s on Twitch and YouTube now',
   'Viewer counts for both and the total, updated every minute while you’re live',
-  'The chat button at the top opens your chat',
 ];
 
 const install = [
@@ -34,7 +33,7 @@ const install = [
     it, or install the <b>.deb</b> on Debian or Ubuntu.
   </>,
   <>
-    <b>Coming from Chat+?</b> Close it before you start Stream Manager, which copies your tabs and settings over the first
+    If you already use Chat+, close it before opening Stream Manager, which copies your tabs and settings over the first
     time it opens. Your logins carry over too, but sign out of Twitch and in again once, since changing your stream needs
     one more permission. Then you can uninstall Chat+.
   </>,
@@ -51,7 +50,7 @@ const install = [
     <Anchor href={`${repo}#download`} target="_blank" rel="noopener noreferrer" c="accent.4" inherit>
       readme
     </Anchor>{' '}
-    covers how to install it.
+    says how to install it.
   </>,
 ];
 
@@ -96,8 +95,8 @@ mount(
           </Group>
 
           <Text c="dark.2" size="sm">
-            It’s on the same release page as Chat+. The files you want start with <b>Stream.Manager</b>. It updates itself
-            the same way too, apart from the .deb, which gets a Download button instead.
+            It’s on the same release page as Chat+. The files you want start with <b>Stream.Manager</b>. It updates
+            itself, apart from the .deb, which gets a Download button instead.
           </Text>
 
           <Panel title="The Stream screen" lines={streamScreen} />
@@ -106,9 +105,9 @@ mount(
 
       <Panel title="Stream Manager or Chat+?">
         <Text c="dark.1" size="sm" mb="md">
-          Stream Manager has everything that’s in Chat+: Twitch and YouTube chat in one window, moderation, your activity
-          feed and the OBS overlay. If you stream, get this one. If you only want the chat, Chat+ is the same thing without
-          the Stream screen. Just don’t install both, since they share the overlay and your logins.
+          Stream Manager does everything Chat+ does (Twitch and YouTube chat in one window, moderation, your activity feed
+          and the OBS overlay), so if you stream, get this one. If you only want the chat, get Chat+. Just don’t install
+          both, since they share the overlay and your logins.
         </Text>
         <Button component="a" href="/apps/chatplus/" color="secondary.6" size="sm" leftSection={<IconMessages size={16} />}>
           Chat+
