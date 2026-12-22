@@ -9,8 +9,8 @@ import classes from './Subpage.module.css';
 
 const repo = 'https://github.com/urmamge/drag-trainer';
 /** Each version's Drag-Trainer.exe, straight from its GitHub release. */
-const downloadV1 = `${repo}/releases/download/v1.0.2/Drag-Trainer.exe`;
-const downloadV11 = `${repo}/releases/download/v1.1.2/Drag-Trainer.exe`;
+const downloadV1 = `${repo}/releases/download/v1.0.3/Drag-Trainer.exe`;
+const downloadV11 = `${repo}/releases/download/v1.1.3/Drag-Trainer.exe`;
 
 const featuresV1 = [
   'Timed CPS tests from 0.5 to 60 seconds, left or right click, with history and a best score for each length',
@@ -40,11 +40,13 @@ const install = [
     to do this once. It’s because the app isn’t code-signed, not because it’s a virus.
   </>,
   <>It takes a few seconds to open, because it unpacks itself each time it starts.</>,
+  <>New versions download on their own after that.</>,
 ];
 
 const safety = [
-  'No admin rights, no system settings changed and no network requests of its own: no telemetry, accounts or ads',
+  'No admin rights, telemetry, accounts or ads, and it doesn’t change any system settings',
   'Your scores and practice history stay on your PC, in %APPDATA%\\drag-trainer',
+  'The only thing it uses the internet for is updates. It checks GitHub for a new version, and you can turn that off in Settings. Updates are signed, and it won’t use one that doesn’t match',
   'It only counts clicks on its own grey pad, not anywhere else',
   'v1.0 never uses your camera. v1.1 only uses it when you turn on hand tracking, and neither version uses your microphone',
   'Every release is built by GitHub Actions from the tagged source, with a SHA256 checksum and a build attestation you can verify',
@@ -69,10 +71,10 @@ mount(
 
       <Group gap="sm">
         <Button component="a" href={downloadV11} color="accent" autoContrast size="md" leftSection={<IconDownload size={18} />}>
-          Download v1.1.2
+          Download v1.1.3
         </Button>
         <Button component="a" href={downloadV1} color="accent" variant="outline" size="md" leftSection={<IconDownload size={18} />}>
-          Download v1.0.2
+          Download v1.0.3
         </Button>
         <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="secondary.6" size="md" leftSection={<IconBrandGithub size={18} />}>
           View on GitHub
