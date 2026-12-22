@@ -192,9 +192,9 @@ Nothing here touches anything real.
 **Expected:** each back link names the page you came from, and you end up on the portfolio instead of going round in circles.
 
 ### back-forward-refresh
-**Steps:** click through three pages, go back twice, forward once, then refresh.
+**Steps:** click through three pages, go back twice, forward once, then refresh. Then scroll down the portfolio and refresh that a few times.
 
-**Expected:** the right page shows each time.
+**Expected:** the right page shows each time, and refreshing keeps your place on the page. Safari goes back to the top.
 
 ### chatplus-streammanager-links
 **Steps:** press the Stream Manager button on the Chat+ page, then the Chat+ button on that page.
