@@ -44,11 +44,11 @@ const install = [
 
 const safety = [
   'No admin rights, no system settings changed and no network requests of its own: no telemetry, accounts or ads',
-  'Your scores and practice history stay on your PC, in %APPDATA%\\Drag Trainer',
+  'Your scores and practice history stay on your PC, in %APPDATA%\\drag-trainer',
   'It only counts clicks on its own grey pad, not anywhere else',
   'v1.0 never uses your camera. v1.1 only uses it when you turn on hand tracking, and neither version uses your microphone',
   'Every release is built by GitHub Actions from the tagged source, with a SHA256 checksum and a build attestation you can verify',
-  'Closing the window quits it completely. To uninstall, delete Drag-Trainer.exe, and delete the %APPDATA%\\Drag Trainer folder to remove your scores and replays too',
+  'Closing the window quits it completely. To uninstall, delete Drag-Trainer.exe, and delete the %APPDATA%\\drag-trainer folder to remove your scores and replays too. Windows notifications add a Start Menu shortcut, so delete that as well',
 ];
 
 /** matthewhearst.com/apps/dragtrainer */
