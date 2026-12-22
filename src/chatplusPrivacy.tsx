@@ -54,10 +54,13 @@ mount(
           else.
         </List.Item>
         <List.Item>
-          The app uses it only to do what you ask: send your messages, carry out your moderation actions, show your activity feed and viewer counts, and
-          show your account name and other users’ public profile details (like their profile picture and account age) on user cards.
+          The app uses it only to do what you ask: send your messages, carry out your moderation actions, show your activity feed, viewer counts, viewer
+          list and chat badges, and show your account name and other users’ public profile details (like their profile picture and account age) on user cards.
         </List.Item>
-        <List.Item>The token and anything the app gets with it are never sent to me or anyone else.</List.Item>
+        <List.Item>
+          The token only goes to Twitch or Google, whichever one gave it to the app. It’s never sent to me or anyone else, and neither is anything the app
+          gets with it.
+        </List.Item>
       </LegalList>
     </LegalSection>
 
@@ -118,12 +121,14 @@ mount(
 
     <LegalSection heading="What’s saved on your PC">
       <LegalList>
-        <List.Item>Your settings: tabs, channels, highlights, ignores and overlay profiles.</List.Item>
+        <List.Item>
+          Your settings: tabs, channels, highlights, ignores, overlay profiles, and the client ID and secret of your own Google app if you added one.
+        </List.Item>
         <List.Item>Chat logs of the channels you open, if “Save chat logs” is on (it can be turned off in Settings).</List.Item>
         <List.Item>Your login tokens, in Windows Credential Manager or your Linux keyring.</List.Item>
       </LegalList>
       <LegalText>
-        The OBS overlay is served by the app on your PC and can only be reached from your PC. Nothing on this list ever leaves your PC.
+        The OBS overlay is served by the app on your PC and can only be reached from your PC. Nothing on this list is ever sent to me.
       </LegalText>
     </LegalSection>
 
