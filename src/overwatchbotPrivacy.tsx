@@ -23,11 +23,15 @@ mount(
       <LegalText>
         <b>When you use a command or press a button.</b> Discord sends the bot your account details (like your user ID and username), the ID of the
         server and channel you used it in, and what you picked or typed. That includes half-typed hero, map and rank names, so it can suggest the
-        rest. The bot uses this only to send you a reply.
+        rest. Apart from the next two things, the bot uses this only to send you a reply.
       </LegalText>
       <LegalText>
         <b>Multi-page replies.</b> When a reply has page buttons, the bot keeps your user ID and the reply’s ID in memory for 15 minutes, so only you
         can turn the pages. After 15 minutes, or when the bot restarts, they’re gone. They’re never written to disk.
+      </LegalText>
+      <LegalText>
+        <b>Waiting between commands.</b> The bot also keeps your user ID in memory for 3 seconds after you run a command, so nobody can run lots of
+        them at once.
       </LegalText>
       <LegalText>
         <b>/autopost.</b> When someone with the Manage Server permission turns on /autopost, the bot saves the server’s ID, the channel’s ID, and the ID
@@ -40,9 +44,10 @@ mount(
         <List.Item>the bot is removed from the server, or</List.Item>
         <List.Item>the channel is deleted or the bot can no longer see it.</List.Item>
       </LegalList>
+      <LegalText>If the file they’re saved in ever gets damaged, they stay in it until it’s been fixed.</LegalText>
       <LegalText>
-        <b>Error logs.</b> If something goes wrong, details of the error are written to the bot’s log so it can be fixed. These can include a channel ID,
-        or what was picked or typed in a command. They’re only used for fixing problems.
+        <b>Error logs.</b> If something goes wrong, details of the error are written to the bot’s log so it can be fixed. These can include a server,
+        channel or role ID, or what was picked or typed in a command. They’re only used for fixing problems.
       </LegalText>
     </LegalSection>
 
