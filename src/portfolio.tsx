@@ -1,5 +1,5 @@
 import { portfolioAbout } from './about';
-import { portfolioDestinations, portfolioSocials } from './links';
+import { portfolioElsewhere, portfolioSocials } from './links';
 import { render } from './render';
 
 render({
@@ -7,6 +7,6 @@ render({
   tagline:
     "Software Engineering student at Queen's University Belfast. I build practical tools, from Discord bots to OBS plugins and web apps.",
   about: portfolioAbout,
-  destinations: portfolioDestinations,
+  elsewhere: portfolioElsewhere,
   socials: portfolioSocials,
 });

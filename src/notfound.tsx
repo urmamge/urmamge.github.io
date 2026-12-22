@@ -3,6 +3,7 @@ import { IconArrowUpRight } from '@tabler/icons-react';
 import Footer from './Footer';
 import { everyPage } from './links';
 import { mount } from './render';
+import SkinFace from './SkinFace';
 import appClasses from './App.module.css';
 import classes from './NotFound.module.css';
 
@@ -11,11 +12,8 @@ mount(
   <Box className={appClasses.page}>
     <Container size="sm" py={{ base: 48, sm: 96 }}>
       <Stack align="center" gap="lg" ta="center">
-        <div className={`${appClasses.face} ${classes.lostFace}`} role="img" aria-label="Minecraft skin face">
-          <div className={appClasses.faceBase} />
-          <div className={appClasses.faceHat} />
-        </div>
-        <Text className={appClasses.pixel} c="blush.4" size="sm">
+        <SkinFace className={classes.lostFace} />
+        <Text className={appClasses.pixel} c="accent.4" size="sm">
           hi, i'm
         </Text>
         <Title className={appClasses.name}>lost</Title>

@@ -1,5 +1,5 @@
 .back:hover {
-  color: var(--mantine-color-blush-4);
+  color: var(--mantine-color-accent-4);
   text-decoration: none;
 }
 
@@ -14,8 +14,8 @@
   min-width: 0;
   padding: var(--mantine-spacing-xl);
   border-radius: var(--mantine-radius-lg);
-  background: rgba(254, 234, 222, 0.05);
-  border: 1px solid rgba(254, 234, 222, 0.16);
+  background: alpha(var(--mantine-color-accent-1), 0.05);
+  border: 1px solid alpha(var(--mantine-color-accent-1), 0.16);
 }
 
 .pluginButton {
@@ -49,7 +49,7 @@
   width: 56px;
   height: 56px;
   border-radius: 4px;
-  background: linear-gradient(135deg, var(--mantine-color-blush-4), var(--mantine-color-tie-5));
+  background: linear-gradient(135deg, var(--mantine-color-accent-4), var(--mantine-color-secondary-5));
 }
 
 .previewTitle {
@@ -75,8 +75,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(228, 173, 175, 0.14);
-  color: var(--mantine-color-blush-3);
+  background: alpha(var(--mantine-color-accent-5), 0.14);
+  color: var(--mantine-color-accent-3);
   font-weight: 600;
   font-size: var(--mantine-font-size-sm);
 }
@@ -85,7 +85,7 @@
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.85em;
   word-break: break-all;
-  color: var(--mantine-color-tie-2);
+  color: var(--mantine-color-secondary-2);
 }
 
 /* A slash command in a table: kept on one line, and the table scrolls sideways on phones instead. */
@@ -93,7 +93,7 @@
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.85em;
   white-space: nowrap;
-  color: var(--mantine-color-tie-2);
+  color: var(--mantine-color-secondary-2);
 }
 
 .command {
@@ -104,7 +104,7 @@
   background: var(--mantine-color-dark-9);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.85em;
-  color: var(--mantine-color-tie-2);
+  color: var(--mantine-color-secondary-2);
   overflow-x: auto;
   white-space: nowrap;
 }
@@ -188,7 +188,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--mantine-color-blush-4), var(--mantine-color-tie-5));
+  background: linear-gradient(135deg, var(--mantine-color-accent-4), var(--mantine-color-secondary-5));
 }
 
 .chatAuthor {
@@ -213,7 +213,7 @@
   line-height: 1.4;
 }
 
-/* The bot's reply is an embed: a card with a role-colored edge and the hero portrait on the right. */
+/* The bot's reply is an embed: a card with a role-coloured edge and the hero portrait on the right. */
 .chatEmbed {
   display: flex;
   justify-content: space-between;
@@ -248,7 +248,7 @@
   width: 56px;
   height: 56px;
   border-radius: 4px;
-  background: linear-gradient(135deg, var(--mantine-color-blush-4), var(--mantine-color-tie-5));
+  background: linear-gradient(135deg, var(--mantine-color-accent-4), var(--mantine-color-secondary-5));
 }
 
 .chatButtons {
@@ -267,7 +267,7 @@
   line-height: 28px;
 }
 
-/* A mock of a song clip on a Resolve audio track with beat markers above it; downbeats get their own colour. */
+/* A mock of a song clip on a Resolve audio track with beat markers above it. Downbeats get their own colour. */
 .timelinePreview {
   width: min(480px, 100%);
   padding: 14px 12px 12px;
@@ -286,12 +286,12 @@
 .marker {
   width: 8px;
   height: 10px;
-  background: var(--mantine-color-tie-4);
+  background: var(--mantine-color-secondary-4);
   clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
 }
 
 .marker[data-downbeat] {
-  background: var(--mantine-color-blush-4);
+  background: var(--mantine-color-accent-4);
 }
 
 .audioClip {
@@ -308,6 +308,6 @@
   width: 100%;
   height: auto;
   border-radius: var(--mantine-radius-lg);
-  border: 1px solid rgba(254, 234, 222, 0.16);
+  border: 1px solid alpha(var(--mantine-color-accent-1), 0.16);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }

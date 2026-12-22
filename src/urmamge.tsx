@@ -1,11 +1,11 @@
 import { urmamgeAbout } from './about';
-import { urmamgeDestinations, urmamgeSocials } from './links';
+import { urmamgeElsewhere, urmamgeSocials } from './links';
 import { render } from './render';
 
 render({
   name: 'urmamge',
   about: urmamgeAbout,
-  destinations: urmamgeDestinations,
+  elsewhere: urmamgeElsewhere,
   socials: urmamgeSocials,
   pixelFont: true,
   socialsFirst: true,

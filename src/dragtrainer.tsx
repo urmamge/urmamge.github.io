@@ -1,8 +1,8 @@
 import { Badge, Button, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { IconBrandGithub, IconDownload, IconHandFinger } from '@tabler/icons-react';
-import type { ReactNode } from 'react';
 import { mount } from './render';
 import KofiButton from './KofiButton';
+import Steps from './Steps';
 import Subpage from './Subpage';
 import appClasses from './App.module.css';
 import classes from './Subpage.module.css';
@@ -34,7 +34,7 @@ const install = [
   <>
     Download <b>Drag-Trainer.exe</b> for the version you want from the buttons above.
   </>,
-  <>Double-click it. There’s nothing to install; the exe is the app, so keep it anywhere, like your Desktop.</>,
+  <>Double-click it. There’s nothing to install. The exe is the app, so keep it anywhere, like your Desktop.</>,
   <>
     If Windows shows <b>Windows protected your PC</b>, click <b>More info</b>, then <b>Run anyway</b>. You only need
     to do this once. It’s because the app isn’t code-signed, not because it’s a virus.
@@ -50,21 +50,6 @@ const safety = [
   'Every release is built by GitHub Actions from the tagged source, with a SHA256 checksum and a build attestation you can verify',
   'Closing the window quits it completely. To uninstall, delete Drag-Trainer.exe, and delete the %APPDATA%\\Drag Trainer folder to remove your scores and replays too',
 ];
-
-function Steps({ steps }: { steps: ReactNode[] }) {
-  return (
-    <Stack gap="md">
-      {steps.map((step, i) => (
-        <div key={i} className={classes.step}>
-          <span className={classes.stepNumber}>{i + 1}</span>
-          <Text c="dark.1" size="sm" pt={4} style={{ minWidth: 0 }}>
-            {step}
-          </Text>
-        </div>
-      ))}
-    </Stack>
-  );
-}
 
 /** matthewhearst.com/apps/dragtrainer */
 mount(
@@ -83,13 +68,13 @@ mount(
       />
 
       <Group gap="sm">
-        <Button component="a" href={downloadV11} color="blush" autoContrast size="md" leftSection={<IconDownload size={18} />}>
+        <Button component="a" href={downloadV11} color="accent" autoContrast size="md" leftSection={<IconDownload size={18} />}>
           Download v1.1.2
         </Button>
-        <Button component="a" href={downloadV1} color="blush" variant="outline" size="md" leftSection={<IconDownload size={18} />}>
+        <Button component="a" href={downloadV1} color="accent" variant="outline" size="md" leftSection={<IconDownload size={18} />}>
           Download v1.0.2
         </Button>
-        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="tie.5" size="md" leftSection={<IconBrandGithub size={18} />}>
+        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="secondary.6" size="md" leftSection={<IconBrandGithub size={18} />}>
           View on GitHub
         </Button>
         <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>
@@ -150,7 +135,7 @@ mount(
             <b>Work in progress:</b> hand tracking is still being improved, with better optimisation and bug fixes coming
             in future updates.
           </Text>
-          <Button component="a" href="/apps/dragtrainer/handtracking/" color="tie.5" size="sm" mt="lg" leftSection={<IconHandFinger size={16} />}>
+          <Button component="a" href="/apps/dragtrainer/handtracking/" color="secondary.6" size="sm" mt="lg" leftSection={<IconHandFinger size={16} />}>
             How it works
           </Button>
         </div>

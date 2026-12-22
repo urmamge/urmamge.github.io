@@ -20,8 +20,8 @@ async function isTwitchLive(channel: string): Promise<boolean> {
 
 /**
  * YouTube has no keyless live check, so this uses the Data API. Set the
- * YOUTUBE_API_KEY repo secret (a browser key restricted to matthewhearst.com);
- * without it the YouTube badge never shows. Costs 2 quota units per check.
+ * YOUTUBE_API_KEY repo secret (a browser key restricted to matthewhearst.com).
+ * Without it the YouTube badge never shows. Costs 2 quota units per check.
  */
 const YOUTUBE_API_KEY: string | undefined = import.meta.env.VITE_YOUTUBE_API_KEY;
 
@@ -45,7 +45,7 @@ async function isYouTubeLive(channelId: string): Promise<boolean> {
   );
 }
 
-/** Whether the channel is live right now. Re-checks every few minutes; any error counts as offline. */
+/** Whether the channel is live right now. Re-checks every few minutes, and any error counts as offline. */
 export function useLiveStatus(check?: LiveCheck): boolean {
   const [live, setLive] = useState(false);
   const key = check ? JSON.stringify(check) : '';

@@ -22,7 +22,7 @@ const howItWorks = [
   'Double-clicking the launcher starts the server and opens the app in its own window. Closing the window shuts the server down',
   <>
     It can sync to Supabase, which powers the history website at{' '}
-    <Anchor href="/calorietracker/" c="tie.2">
+    <Anchor href="/calorietracker/" c="secondary.2">
       matthewhearst.com/calorietracker
     </Anchor>
   </>,
@@ -45,7 +45,7 @@ mount(
       />
 
       <Group gap="sm">
-        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="blush" autoContrast size="md" leftSection={<IconBrandGithub size={18} />}>
+        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="accent" autoContrast size="md" leftSection={<IconBrandGithub size={18} />}>
           View on GitHub
         </Button>
         <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>

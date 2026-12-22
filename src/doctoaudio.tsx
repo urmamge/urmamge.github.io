@@ -1,8 +1,8 @@
 import { Badge, Button, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { IconBrandGithub, IconChevronRight, IconDownload } from '@tabler/icons-react';
-import type { ReactNode } from 'react';
 import { mount } from './render';
 import KofiButton from './KofiButton';
+import Steps from './Steps';
 import Subpage from './Subpage';
 import appClasses from './App.module.css';
 import classes from './Subpage.module.css';
@@ -47,21 +47,6 @@ const uninstall = [
   <>Delete the doc-to-audio folder to remove the rest.</>,
 ];
 
-function Steps({ steps }: { steps: ReactNode[] }) {
-  return (
-    <Stack gap="md">
-      {steps.map((step, i) => (
-        <div key={i} className={classes.step}>
-          <span className={classes.stepNumber}>{i + 1}</span>
-          <Text c="dark.1" size="sm" pt={4} style={{ minWidth: 0 }}>
-            {step}
-          </Text>
-        </div>
-      ))}
-    </Stack>
-  );
-}
-
 /** matthewhearst.com/apps/doctoaudio */
 mount(
   <Subpage
@@ -92,10 +77,10 @@ mount(
       </div>
 
       <Group gap="sm">
-        <Button component="a" href={download} target="_blank" rel="noopener noreferrer" color="blush" autoContrast size="md" leftSection={<IconDownload size={18} />}>
+        <Button component="a" href={download} target="_blank" rel="noopener noreferrer" color="accent" autoContrast size="md" leftSection={<IconDownload size={18} />}>
           Download Doc to Audio
         </Button>
-        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="tie.5" size="md" leftSection={<IconBrandGithub size={18} />}>
+        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="secondary.6" size="md" leftSection={<IconBrandGithub size={18} />}>
           View on GitHub
         </Button>
         <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>

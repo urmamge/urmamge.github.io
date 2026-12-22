@@ -5,138 +5,42 @@ import {
   IconBrandGithub,
   IconBrandInstagram,
   IconBrandLinkedin,
-  IconBrandSpotify,
   IconBrandTwitch,
   IconBrandX,
   IconBrandYoutube,
   IconDeviceGamepad2,
   IconFolderCode,
-  IconHandClick,
-  IconHeadphones,
-  IconMetronome,
   IconPuzzle,
   IconRobot,
-  IconSalad,
-  IconTrophy,
   IconUserCircle,
 } from '@tabler/icons-react';
 import type { LiveCheck } from './live';
+import { otherSites, projectHref } from './projects';
 
-export interface Destination {
-  title: string;
+export interface SiteLink {
+  name: string;
   description: string;
   icon: Icon;
-  /** Leave undefined to show the card as "TBA". */
-  href?: string;
-  /** Label shown on the link, e.g. the domain it goes to. */
-  host?: string;
+  href: string;
 }
 
-const overwatchBot: Destination = {
-  title: 'Overwatch Bot',
-  description: 'Discord bot that shows the latest Overwatch patch notes and posts new ones in your server.',
-  icon: IconDeviceGamepad2,
-  href: '/bots/overwatchbot/',
-  host: 'matthewhearst.com/bots/overwatchbot',
-};
+const portfolio = { description: 'About me and the things I build.', icon: IconUserCircle };
 
-const calorieTracker: Destination = {
-  title: 'Calorie Tracker',
-  description: 'Website that shows my calorie and macro history, synced from Calorie Tracker v2.',
-  icon: IconSalad,
-};
-
-const calorieTrackerV2: Destination = {
-  title: 'Calorie Tracker v2',
-  description: 'Desktop calorie tracker remade in TypeScript and Mantine.',
-  icon: IconSalad,
-  href: '/apps/calorietrackerv2/',
-  host: 'matthewhearst.com/apps/calorietrackerv2',
-};
-
-const spotify: Destination = {
-  title: 'Spotify Now Playing',
-  description: 'OBS plugin showing the current Spotify track.',
-  icon: IconBrandSpotify,
-  href: '/plugins/spotifyoverlay/',
-  host: 'matthewhearst.com/plugins/spotifyoverlay',
-};
-
-const beatMarker: Destination = {
-  title: 'DaVinci Beat Marker',
-  description: 'DaVinci Resolve plugin that puts beat and bar markers on your song clip so cuts snap to the music.',
-  icon: IconMetronome,
-  href: '/plugins/beatmarker/',
-  host: 'matthewhearst.com/plugins/beatmarker',
-};
-
-const docToAudio: Destination = {
-  title: 'Doc to Audio',
-  description: 'Right-click a PDF, Word, text or Markdown file in Windows to turn it into an MP3.',
-  icon: IconHeadphones,
-  href: '/apps/doctoaudio/',
-  host: 'matthewhearst.com/apps/doctoaudio',
-};
-
-const dragTrainer: Destination = {
-  title: 'Drag Trainer',
-  description: 'Windows app for learning to drag click, with a coach, practice reminders and hand tracking.',
-  icon: IconHandClick,
-  href: '/apps/dragtrainer/',
-  host: 'matthewhearst.com/apps/dragtrainer',
-};
-
-const portfolio = {
-  title: 'Portfolio',
-  description: 'About me and the things I build.',
-  icon: IconUserCircle,
-};
-
-const repos: Destination = {
-  title: 'Repos',
-  description: 'My GitHub repos.',
-  icon: IconFolderCode,
-  href: '/repos/',
-  host: 'matthewhearst.com/repos',
-};
-
-const rankings: Destination = {
-  title: 'The Rankings',
-  description: 'My rankings of takeaways.',
-  icon: IconTrophy,
-  href: 'https://rankings.matthewhearst.com',
-  host: 'rankings.matthewhearst.com',
-};
-
-type Page = 'portfolio' | 'urmamge';
-
-/**
- * Cards shown on both pages, in display order: Portfolio first, then Repos, TBA cards last.
- * Add new cards here so both pages get them.
- */
-function destinationsFor(page: Page): Destination[] {
+/** The row under the projects on the main pages: the other main page, then sites that live elsewhere. */
+function elsewhereFor(page: 'portfolio' | 'urmamge'): SiteLink[] {
   return [
-    // The Portfolio card swaps between the two pages.
     page === 'portfolio'
-      ? { ...portfolio, title: 'Online Portfolio', href: '/urmamge/', host: 'matthewhearst.com/urmamge' }
-      : { ...portfolio, href: '/portfolio/', host: 'matthewhearst.com/portfolio' },
-    repos,
-    rankings,
-    overwatchBot,
-    { ...calorieTracker, href: '/calorietracker/', host: 'matthewhearst.com/calorietracker' },
-    calorieTrackerV2,
-    docToAudio,
-    dragTrainer,
-    spotify,
-    beatMarker,
+      ? { name: 'Online Portfolio', href: '/urmamge/', ...portfolio }
+      : { name: 'Portfolio', href: '/portfolio/', ...portfolio },
+    ...otherSites.map((site) => ({ name: site.name, description: site.description, icon: site.icon, href: projectHref(site) })),
   ];
 }
 
-/** Main page: matthewhearst.com/portfolio (matthewhearst.com redirects here) */
-export const portfolioDestinations = destinationsFor('portfolio');
+/** matthewhearst.com/portfolio (matthewhearst.com redirects here) */
+export const portfolioElsewhere = elsewhereFor('portfolio');
 
 /** matthewhearst.com/urmamge (the original version of the main page) */
-export const urmamgeDestinations = destinationsFor('urmamge');
+export const urmamgeElsewhere = elsewhereFor('urmamge');
 
 export interface Section {
   name: string;

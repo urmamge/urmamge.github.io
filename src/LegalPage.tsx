@@ -16,7 +16,7 @@ interface LegalPageProps {
 /** A link inside legal text, opening outside links in a new tab. */
 export function LegalLink({ href, children }: { href: string; children?: ReactNode }) {
   return (
-    <Anchor href={href} c="blush.4" inherit {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
+    <Anchor href={href} c="accent.4" inherit {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
       {children ?? href.replace(/^(https?:\/\/|mailto:)/, '')}
     </Anchor>
   );
@@ -31,7 +31,7 @@ export function LegalText({ children }: { children: ReactNode }) {
   );
 }
 
-/** A bulleted list; pass <List.Item>s as children. */
+/** A bulleted list. Pass <List.Item>s as children. */
 export function LegalList({ children }: { children: ReactNode }) {
   return (
     <List c="dark.1" size="sm" spacing={6}>

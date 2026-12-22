@@ -2,22 +2,20 @@ import { Anchor, Box, Container, Group, Stack, Text, Title } from '@mantine/core
 import { IconArrowLeft } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import Footer from './Footer';
+import { sections } from './links';
+import { projects } from './projects';
 import appClasses from './App.module.css';
 import classes from './Subpage.module.css';
 
-/** Pages the back link can return to, by path. */
+/** Pages the back link can return to, by path: the main pages, the listing pages and every project page. */
 const pageNames: Record<string, string> = {
   '/portfolio/': 'portfolio',
   '/urmamge/': 'urmamge',
-  '/plugins/': 'plugins',
-  '/bots/': 'bots',
-  '/apps/': 'apps',
-  '/repos/': 'repos',
-  '/bots/overwatchbot/': 'Overwatch Bot',
-  '/apps/dragtrainer/': 'Drag Trainer',
+  ...Object.fromEntries(sections.map(({ name, href }) => [href, name.toLowerCase()])),
+  ...Object.fromEntries(projects.flatMap(({ name, page }) => (page ? [[page, name]] : []))),
 };
 
-/** The page the visitor came from, if it's one of the pages above; otherwise the fallback. */
+/** The page the visitor came from, if it's one of the pages above, otherwise the fallback. */
 function backLink(fallback: SubpageProps['back']): SubpageProps['back'] {
   try {
     const from = new URL(document.referrer);
@@ -71,7 +69,7 @@ export default function Subpage({ back: fallback, eyebrow, title, intro, action,
         </Anchor>
 
         <Stack gap="sm" mt={48} mb={48}>
-          <Text className={appClasses.label} c="blush.4" size="sm">
+          <Text className={appClasses.label} c="accent.4" size="sm">
             {eyebrow}
           </Text>
           <Group justify="space-between" align="center" gap="md">

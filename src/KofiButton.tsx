@@ -11,7 +11,7 @@ export default function KofiButton() {
       target="_blank"
       rel="noopener noreferrer"
       variant="outline"
-      color="blush"
+      color="accent"
       size="xs"
       radius="xl"
       leftSection={<IconCoffee size={14} />}

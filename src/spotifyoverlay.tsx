@@ -58,10 +58,10 @@ mount(
       </div>
 
       <Group gap="sm">
-        <Button component="a" href={download} target="_blank" rel="noopener noreferrer" color="blush" autoContrast size="md" leftSection={<IconDownload size={18} />}>
+        <Button component="a" href={download} target="_blank" rel="noopener noreferrer" color="accent" autoContrast size="md" leftSection={<IconDownload size={18} />}>
           Download OBS plugin
         </Button>
-        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="tie.5" size="md" leftSection={<IconBrandGithub size={18} />}>
+        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="secondary.6" size="md" leftSection={<IconBrandGithub size={18} />}>
           View on GitHub
         </Button>
         <Badge variant="outline" color="gray" size="lg" className={appClasses.label}>

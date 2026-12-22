@@ -14,7 +14,7 @@ const invite = 'https://discord.com/oauth2/authorize?client_id=14196787053571606
 const features = [
   'Type /patchnotes to see the latest hero changes, for one role or one hero, with hero names suggested as you type',
   'See Stadium changes, hotfixes, bug fixes, general changes or map changes instead, and filter Stadium changes by role too',
-  'Replies look like the patch notes page: hero portraits, ability names, developer comments and a color for each role',
+  'Replies look like the patch notes page: hero portraits, ability names, developer comments and a colour for each role',
   'Long patch notes get page buttons instead of a wall of messages, plus a button to open them on Blizzard’s site',
   'Turn on /autopost to post new patch notes in a channel as soon as they’re out, with an optional role ping',
   'If the newest patch doesn’t have what you asked for, it looks back through up to 6 months of patch notes',
@@ -73,7 +73,7 @@ function Changelog() {
       {changelog.status === 'error' && (
         <Text c="dark.2" size="sm">
           Couldn’t load the changelog.{' '}
-          <Anchor href={changelogFile} target="_blank" rel="noopener noreferrer" c="blush.4" inherit>
+          <Anchor href={changelogFile} target="_blank" rel="noopener noreferrer" c="accent.4" inherit>
             Read it on GitHub
           </Anchor>
           .
@@ -83,7 +83,7 @@ function Changelog() {
         <Stack gap="xl">
           {changelog.versions.map(({ version, blocks }) => (
             <div key={version}>
-              <Text c="blush.4" fw={600} mb="xs">
+              <Text c="accent.4" fw={600} mb="xs">
                 Version {version}
               </Text>
               <Stack gap="sm">
@@ -157,10 +157,10 @@ mount(
       </div>
 
       <Group gap="sm">
-        <Button component="a" href={invite} target="_blank" rel="noopener noreferrer" color="blush" autoContrast size="md" leftSection={<IconBrandDiscord size={18} />}>
+        <Button component="a" href={invite} target="_blank" rel="noopener noreferrer" color="accent" autoContrast size="md" leftSection={<IconBrandDiscord size={18} />}>
           Add to Discord
         </Button>
-        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="tie.5" size="md" leftSection={<IconBrandGithub size={18} />}>
+        <Button component="a" href={repo} target="_blank" rel="noopener noreferrer" color="secondary.6" size="md" leftSection={<IconBrandGithub size={18} />}>
           View on GitHub
         </Button>
       </Group>

@@ -49,7 +49,7 @@ mount(
         </Title>
         <Text c="dark.1" size="sm">
           I stream to Twitch and YouTube, and I like{' '}
-          <Anchor href="https://chatterino.com" target="_blank" rel="noopener noreferrer" c="blush.4" inherit>
+          <Anchor href="https://chatterino.com" target="_blank" rel="noopener noreferrer" c="accent.4" inherit>
             Chatterino
           </Anchor>
           , but it only shows Twitch chat and has no overlay. Chat+ keeps what I like about Chatterino and adds YouTube, one feed for

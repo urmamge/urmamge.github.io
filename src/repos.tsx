@@ -36,7 +36,7 @@ mount(
           href={`https://github.com/urmamge/${repo}`}
           target="_blank"
           rel="noopener noreferrer"
-          color="blush"
+          color="accent"
           autoContrast
           className={classes.pluginButton}
           leftSection={<IconBrandGithub size={24} />}

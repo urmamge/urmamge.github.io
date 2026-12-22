@@ -242,7 +242,7 @@ mount(
       </div>
 
       <Group gap="sm">
-        <Button component="a" href={download} color="blush" autoContrast size="md" leftSection={<IconDownload size={18} />}>
+        <Button component="a" href={download} color="accent" autoContrast size="md" leftSection={<IconDownload size={18} />}>
           Download v1.1.2
         </Button>
       </Group>
