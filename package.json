@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "og": "node scripts/og.ts",
     "preview": "vite preview",
-    "test": "node --test src/season.test.ts"
+    "test": "node --test \"src/*.test.ts\""
   },
   "dependencies": {
     "@mantine/core": "^9.7.2",

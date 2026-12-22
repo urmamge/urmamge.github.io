@@ -147,7 +147,7 @@ Nothing here touches anything real.
 ### fonts-in-time
 **Steps:** open both main pages, Ranked Stats and the "lost" page in a browser that hasn't been to the site before. Then open the portfolio with its font held back for 0.15 seconds.
 
-**Expected:** they're in the right font straight away and nothing moves once it's on the screen, because a card that moves while you're clicking it might not open. Nothing gets loaded from Google Fonts.
+**Expected:** they're in the right font straight away and nothing moves once it's on the screen, because a card that moves while you're clicking it might not open. Nothing gets loaded from Google Fonts, and the file with the accents in only loads if a page has some.
 
 ### steady-loading
 **Steps:** open the pages with big screenshots (Ranked Stats, Drag Trainer, hand tracking and Calorie Tracker v2) on slow internet and scroll down them.
@@ -391,7 +391,7 @@ Nothing here touches anything real.
 ### wishlist-odd-names
 **Steps:** put a very long name, a long word with no spaces, emoji, accents, `<script>alert(1)</script>` and a tall, thin picture on the list.
 
-**Expected:** the names all show as plain text and fit on the card, and the picture's box is still square.
+**Expected:** the names all show as plain text and fit on the card, with the accents in the same font as the rest, and the picture's box is still square.
 
 ### wishlist-broken-picture
 **Steps:** have an item whose picture doesn't exist any more.

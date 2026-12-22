@@ -1,4 +1,4 @@
-import '@mantine/core/styles.layer.css';
+import './mantine.css';
 import './global.css';
 import { StrictMode, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';

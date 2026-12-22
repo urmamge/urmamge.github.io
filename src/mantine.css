@@ -1,0 +1,25 @@
+/*
+ * Only the parts of Mantine's styles the site uses. All of them together are four times the size.
+ * To use a new component, add its file here, and the ones for anything it's built on (Menu needs Popover, Card needs
+ * Paper), in the same order as @mantine/core/styles.css. npm test notices a missing component, but not what it's built on.
+ */
+@import '@mantine/core/styles/baseline.layer.css';
+@import '@mantine/core/styles/default-css-variables.layer.css';
+@import '@mantine/core/styles/global.layer.css';
+@import '@mantine/core/styles/UnstyledButton.layer.css';
+@import '@mantine/core/styles/Paper.layer.css';
+@import '@mantine/core/styles/Popover.layer.css';
+@import '@mantine/core/styles/Group.layer.css';
+@import '@mantine/core/styles/Text.layer.css';
+@import '@mantine/core/styles/Anchor.layer.css';
+@import '@mantine/core/styles/Badge.layer.css';
+@import '@mantine/core/styles/Button.layer.css';
+@import '@mantine/core/styles/Card.layer.css';
+@import '@mantine/core/styles/Container.layer.css';
+@import '@mantine/core/styles/List.layer.css';
+@import '@mantine/core/styles/Menu.layer.css';
+@import '@mantine/core/styles/SimpleGrid.layer.css';
+@import '@mantine/core/styles/Stack.layer.css';
+@import '@mantine/core/styles/Table.layer.css';
+@import '@mantine/core/styles/ThemeIcon.layer.css';
+@import '@mantine/core/styles/Title.layer.css';
