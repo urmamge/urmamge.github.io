@@ -29,4 +29,4 @@ Add it to `src/projects.ts` and it shows up on its listing page, and on the main
 
 ## Seasonal themes
 
-The site dresses up for Valentine's (7 to 14 February), Easter (Palm Sunday to Easter Monday), Halloween (all of October) and Christmas (1 December to 5 January), going by the visitor's own date. Each theme has its own skin, colours and a little effect behind the page. They live in `src/themes.ts`, the dates in `src/season.ts` (checked by `npm test`), and the theme picker in the footer or `?theme=halloween` tries one out.
+The site dresses up for Valentine's (7 to 14 February), Easter (Palm Sunday to Easter Monday), Halloween (all of October) and Christmas (1 December to 5 January), going by the visitor's own date. Each theme has its own skin, colours and a little effect behind the page. They live in `src/themes.ts`, the dates in `src/season.ts` (checked by `npm test`), and the theme picker in the footer or `?theme=halloween` tries one out (the normal one is `default`).

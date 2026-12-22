@@ -223,9 +223,9 @@ Nothing here touches anything real.
 **Expected:** Halloween stays for every page in that tab but not the new one, and auto goes back to the one for the date.
 
 ### theme-in-link
-**Steps:** open a page with `?theme=easter`, then another page. Then try `?theme=auto` and `?theme=rubbish`.
+**Steps:** open a page with `?theme=easter`, then another page. Then try `?theme=rubbish`, `?theme=auto` and rubbish again.
 
-**Expected:** Easter stays for the visit, auto clears it, and rubbish is ignored.
+**Expected:** Easter stays for the visit and auto clears it. Rubbish is ignored, so it doesn't change the theme either time.
 
 ### theme-no-flash
 **Steps:** stop the site's scripts from loading and open a page in each theme.

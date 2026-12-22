@@ -76,6 +76,7 @@ function christmasWishlist(): Plugin {
  * icon on the page before it draws, so there's no flash of the normal colours while React loads.
  * It's src/season.ts itself, compiled, so it always agrees with the theme picker and npm test.
  * ?theme=halloween (or any theme, or auto) picks a theme for the rest of the visit, like the picker.
+ * Anything else in there is ignored.
  * The wishlist has its own themes, so it's left alone.
  */
 function seasonScript(): Plugin {
@@ -100,7 +101,7 @@ let picked = null;
 try {
   const asked = new URLSearchParams(location.search).get('theme');
   if (asked === 'auto') sessionStorage.removeItem('theme');
-  else if (asked) sessionStorage.setItem('theme', asked);
+  else if (seasons.includes(asked)) sessionStorage.setItem('theme', asked);
   picked = sessionStorage.getItem('theme');
 } catch {}
 const season = pickTheme(picked, new Date());
