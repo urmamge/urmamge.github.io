@@ -146,11 +146,12 @@ mount(
               </div>
               <div className={classes.chatEmbedThumb} />
             </div>
+            {/* \uFE0E stops iPhones drawing the arrows as emoji. */}
             <div className={classes.chatButtons}>
-              <span className={classes.chatButton}>◀ Previous</span>
+              <span className={classes.chatButton}>{'◀\uFE0E Previous'}</span>
               <span className={classes.chatButton}>Page 1/2</span>
-              <span className={classes.chatButton}>Next ▶</span>
-              <span className={classes.chatButton}>Open patch notes ↗</span>
+              <span className={classes.chatButton}>{'Next ▶\uFE0E'}</span>
+              <span className={classes.chatButton}>{'Open patch notes ↗\uFE0E'}</span>
             </div>
           </div>
         </div>
