@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { themes } from '../src/themes.ts';
 import { ogImageName, ogPages, pageUrl, type OgPage } from './og-pages.ts';
 
 const root = resolve(import.meta.dirname, '..');
@@ -22,6 +23,9 @@ const chrome = [
 ].find((path) => path && existsSync(path));
 if (!chrome) throw new Error('Chrome not found. Set CHROME to its path.');
 
+/** The normal theme's colours, so the cards match the site. */
+const { dark, accent, secondary } = themes.default.colors;
+
 const skin = `data:image/png;base64,${readFileSync(join(root, 'public', 'skin.png')).toString('base64')}`;
 
 function icon(name: string): string {
@@ -32,7 +36,7 @@ function escape(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/** The skin face at the given size; the head front is at (8,8) and the hat overlay at (40,8) on the 64×64 skin. */
+/** The skin face at the given size. The head front is at (8,8) and the hat overlay at (40,8) on the 64×64 skin. */
 function face(size: number, extraClass = ''): string {
   const layer = (x: number) =>
     `<div style="position:absolute;inset:0;background:url(${skin}) ${-size * x}px ${-size}px / 800% 800%;image-rendering:pixelated"></div>`;
@@ -44,36 +48,34 @@ const styles = `
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
     font-family: Outfit, system-ui, sans-serif;
-    color: #ebeff2;
-    background:
-      radial-gradient(ellipse 60% 50% at 30% 0%, rgba(228, 173, 175, 0.18), transparent 70%),
-      radial-gradient(ellipse 50% 50% at 95% 100%, rgba(88, 122, 188, 0.22), transparent 70%),
-      #242336;
+    color: ${dark[0]};
+    background: ${dark[8]};
   }
   .card { display: flex; align-items: center; gap: 64px; height: 100%; padding: 72px 88px; }
   .copy { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%; }
-  .eyebrow { color: #ebbcbb; font-size: 26px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  .eyebrow { color: ${accent[4]}; font-size: 30px; font-weight: 500; }
   .title { font-size: 92px; font-weight: 700; line-height: 1; margin-top: 18px; letter-spacing: -0.01em; }
   .title.long { font-size: 76px; }
-  .text { color: #c6c8ca; font-size: 32px; line-height: 1.35; margin-top: 28px; max-width: 700px; }
-  .url { margin-top: auto; display: flex; align-items: center; gap: 16px; color: #88c6f5; font-size: 26px; font-weight: 500; }
+  .text { color: ${dark[2]}; font-size: 32px; line-height: 1.35; margin-top: 28px; max-width: 700px; }
+  .url { margin-top: auto; display: flex; align-items: center; gap: 16px; color: ${secondary[2]}; font-size: 26px; font-weight: 500; }
   .url .face { border-radius: 6px; box-shadow: none; }
   .tile {
     flex: none; width: 260px; height: 260px; border-radius: 48px; display: grid; place-items: center;
-    background: rgba(228, 173, 175, 0.14); border: 2px solid rgba(228, 173, 175, 0.3); color: #f1ccc7;
+    background: color-mix(in srgb, ${accent[5]} 14%, transparent); border: 2px solid color-mix(in srgb, ${accent[5]} 30%, transparent);
+    color: ${accent[3]};
   }
   .tile svg { width: 150px; height: 150px; stroke-width: 1.6; }
   .face {
     position: relative; flex: none; overflow: hidden; border-radius: 14px;
-    box-shadow: 0 0 0 8px #2a2a3c, 0 0 0 12px #ebbcbb, 0 20px 60px rgba(228, 173, 175, 0.3);
+    box-shadow: 0 0 0 8px ${dark[7]}, 0 0 0 12px ${accent[4]};
   }
   .tilted { transform: rotate(-12deg); }
   .pixel { font-family: Silkscreen, monospace; letter-spacing: 0.04em; text-transform: lowercase; }
-  .code { font-family: Silkscreen, monospace; font-size: 120px; line-height: 1; color: #ebbcbb; text-shadow: 8px 8px 0 #1a1927; margin-top: 8px; }
+  .code { font-family: Silkscreen, monospace; font-size: 120px; line-height: 1; color: ${accent[4]}; text-shadow: 8px 8px 0 ${dark[6]}; margin-top: 8px; }
   .died {
     height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
     font-family: Silkscreen, monospace; text-align: center; text-shadow: 3px 3px 0 #3f3f3f;
-    background: linear-gradient(rgba(80, 0, 0, 0.85), rgba(160, 20, 20, 0.75)), #1a1927;
+    background: linear-gradient(rgba(80, 0, 0, 0.85), rgba(160, 20, 20, 0.75)), ${dark[9]};
   }
   .died .title { font-family: inherit; font-size: 120px; text-shadow: 6px 6px 0 #3f3f3f; margin: 0; }
   .died .text { color: #fff; margin: 0; max-width: none; }

@@ -1,21 +1,21 @@
 /* Wishlist page (wishlist/<number>/). Two colour sets on the same layout: data-theme on <html>. */
-/* Haimiya: matthewhearst.com's palette (src/theme.ts in the website repo), flat background. */
+/* Haimiya: matthewhearst.com's normal theme (src/themes.ts in the website repo), flat background. */
 :root {
   color-scheme: dark;
-  --bg: #242336;          /* navy 8 */
+  --bg: #1c1b2b;          /* dark 8 */
   --page-ink: #ebeff2;    /* text straight on the background */
   --page-muted: #c6c8ca;
-  --card: #2a2a3c;        /* navy 7 */
-  --field: #242336;
+  --card: #242336;        /* dark 7 */
+  --field: #1c1b2b;
   --ink: #ebeff2;
   --muted: #c6c8ca;
   --faint: #8b8d9c;
   --line: #3b3d4c;
-  --accent: #ebbcbb;      /* blush 4 */
+  --accent: #ebbcbb;      /* accent 4 */
   --accent-hover: #e4adaf;
-  --accent-ink: #242336;
-  --link: #88c6f5;        /* tie 2 */
-  --soft: #353747;
+  --accent-ink: #1c1b2b;
+  --link: #88c6f5;        /* secondary 2 */
+  --soft: #2a2a3c;
   --good: #88c6f5;
   --good-soft: #2a3850;
   --danger: #e5484d;
