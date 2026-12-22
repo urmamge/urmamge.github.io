@@ -77,7 +77,7 @@ function christmasWishlist(): Plugin {
  * It's src/season.ts itself, compiled, so it always agrees with the theme picker and npm test.
  * ?theme=halloween (or any theme, or auto) picks a theme for the rest of the visit, like the picker.
  * Anything else in there is ignored.
- * It gets the font ready too, or Firefox draws the text without it for a moment and then everything moves.
+ * It gets the font ready too, so the page doesn't have to wait for it (mount in src/render.tsx).
  * The wishlist has its own themes, so it's left alone.
  */
 function seasonScript(): Plugin {

@@ -145,7 +145,7 @@ Nothing here touches anything real.
 **Expected:** the text shows straight away in a normal font, and the layout holds together.
 
 ### fonts-in-time
-**Steps:** open both main pages, Ranked Stats and the "lost" page in a browser that hasn't been to the site before.
+**Steps:** open both main pages, Ranked Stats and the "lost" page in a browser that hasn't been to the site before. Then open the portfolio with its font held back for 0.15 seconds.
 
 **Expected:** they're in the right font straight away and nothing moves once it's on the screen, because a card that moves while you're clicking it might not open. Nothing gets loaded from Google Fonts.
 
