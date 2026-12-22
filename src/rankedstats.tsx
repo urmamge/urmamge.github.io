@@ -68,6 +68,8 @@ mount(
     <Stack gap={48}>
       <img
         src="/screenshots/rankedstats-overview.png"
+        width={1400}
+        height={820}
         alt="The overview page: Elo, rank, win rate and personal best for the season and lifetime"
         className={classes.screenshot}
       />
@@ -100,6 +102,8 @@ mount(
 
       <img
         src="/screenshots/rankedstats-splits.png"
+        width={1400}
+        height={820}
         alt="The splits page: a radar chart of each split against Netherite players, and a table of times, deaths and head to head results"
         className={classes.screenshot}
       />

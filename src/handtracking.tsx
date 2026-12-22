@@ -32,7 +32,7 @@ const setup = [
 ];
 
 /** Each step of the hand tracking, in the order it happens. */
-const steps: { title: string; body: ReactNode[]; image?: { src: string; alt: string } }[] = [
+const steps: { title: string; body: ReactNode[]; image?: { src: string; width: number; height: number; alt: string } }[] = [
   {
     title: 'It finds your hand in the video',
     body: [
@@ -48,6 +48,8 @@ const steps: { title: string; body: ReactNode[]; image?: { src: string; alt: str
     ],
     image: {
       src: '/screenshots/dragtrainer-ht-tracking.png',
+      width: 960,
+      height: 540,
       alt: 'A hand on a mouse with the tracked hand skeleton drawn over it, the clicking finger in green',
     },
   },
@@ -67,6 +69,8 @@ const steps: { title: string; body: ReactNode[]; image?: { src: string; alt: str
     ],
     image: {
       src: '/screenshots/dragtrainer-ht-calibrate.png',
+      width: 1044,
+      height: 681,
       alt: 'The Hand tracking panel after calibrating, with the Mark back and Mark front buttons and the live camera preview',
     },
   },
@@ -126,6 +130,8 @@ const steps: { title: string; body: ReactNode[]; image?: { src: string; alt: str
     ],
     image: {
       src: '/screenshots/dragtrainer-ht-coach.png',
+      width: 1044,
+      height: 681,
       alt: 'The coach after 15 tracked drags, comparing the best drags with the worst and saying where the best ones start',
     },
   },
@@ -146,6 +152,8 @@ const steps: { title: string; body: ReactNode[]; image?: { src: string; alt: str
     ],
     image: {
       src: '/screenshots/dragtrainer-ht-replay.png',
+      width: 1044,
+      height: 681,
       alt: 'The Replays screen playing back a best drag frame by frame, with the click flash and what made it a good drag',
     },
   },
@@ -204,7 +212,7 @@ mount(
                     {line}
                   </Text>
                 ))}
-                {step.image && <img src={step.image.src} alt={step.image.alt} className={classes.screenshot} />}
+                {step.image && <img {...step.image} className={classes.screenshot} />}
               </Stack>
             </div>
           </div>

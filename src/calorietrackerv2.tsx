@@ -41,6 +41,8 @@ mount(
     <Stack gap={48}>
       <img
         src="/screenshots/calorietrackerv2-log.png"
+        width={2880}
+        height={1800}
         alt="The food log: a day's calories and macros, food search, and the list of foods logged"
         className={classes.screenshot}
       />
@@ -84,6 +86,8 @@ mount(
 
       <img
         src="/screenshots/calorietrackerv2-history.png"
+        width={2880}
+        height={1800}
         alt="History & averages: average calories and macros per day, a chart of daily calories and a table of daily totals"
         className={classes.screenshot}
       />

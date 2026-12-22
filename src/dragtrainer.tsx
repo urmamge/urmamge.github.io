@@ -65,6 +65,8 @@ mount(
     <Stack gap={48}>
       <img
         src="/screenshots/dragtrainer-drag-practice.png"
+        width={1044}
+        height={681}
         alt="Drag practice mode: a bar for each drag's clicks, with the coach's feedback underneath"
         className={classes.screenshot}
       />
@@ -151,13 +153,17 @@ mount(
       </div>
 
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
+        {/* Three pictures in two columns, so the first one takes the whole row. */}
         <img
           src="/screenshots/dragtrainer-gaps.png"
+          width={1044}
+          height={681}
           alt="Gap check mode: a bar for the gap before every click, with a 100ms line and the coach's report"
           className={classes.screenshot}
+          style={{ gridColumn: '1 / -1' }}
         />
-        <img src="/screenshots/dragtrainer-timed.png" alt="A timed CPS test result" className={classes.screenshot} />
-        <img src="/screenshots/dragtrainer-guide.png" alt="The built-in guide to drag clicking" className={classes.screenshot} />
+        <img src="/screenshots/dragtrainer-timed.png" width={1044} height={681} alt="A timed CPS test result" className={classes.screenshot} />
+        <img src="/screenshots/dragtrainer-guide.png" width={1044} height={681} alt="The built-in guide to drag clicking" className={classes.screenshot} />
       </SimpleGrid>
 
       <div className={classes.panel}>
